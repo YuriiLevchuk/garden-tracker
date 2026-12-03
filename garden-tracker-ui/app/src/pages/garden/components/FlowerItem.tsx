@@ -28,7 +28,7 @@ export function FlowerItem({ plant, tasks }: FlowerItemProps) {
           <Flower2 aria-hidden="true" className="size-7 text-foreground" />
         </ItemMedia>
         <ItemContent>
-          <ItemTitle>{plant.plantType.name}</ItemTitle>
+          <ItemTitle>{plant.plantType}</ItemTitle>
           <ItemDescription className="text-xs">
             {pendingTasks === 0 ? "No pending tasks" : `${pendingTasks} pending ${pendingTasks === 1 ? "task" : "tasks"}`}
           </ItemDescription>

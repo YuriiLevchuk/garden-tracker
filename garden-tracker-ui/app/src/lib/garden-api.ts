@@ -1,9 +1,27 @@
-// These types mirror the backend entities until its REST contract is available.
+import { apiFetch } from "@/lib/auth-api";
+
+// These types match the backend DTOs.
 export type User = {
   id: number;
   email: string;
 };
 
+export type Garden = {
+  id: number;
+  name: string;
+};
+
+export type PlantType = {
+  id: number;
+  name: string;
+};
+
+export type Plant = {
+  id: number;
+  plantType: string;
+};
+
+// The backend has no work log endpoints yet, so plants have no tasks for now.
 export type Category = {
   id: number;
   name: string;
@@ -15,16 +33,6 @@ export type GardeningTaskType = {
   category: Category;
 };
 
-export type PlantType = {
-  id: number;
-  name: string;
-};
-
-export type Plant = {
-  id: number;
-  plantType: PlantType;
-};
-
 export type GardeningTask = {
   id: string;
   realizationTime: string;
@@ -32,36 +40,24 @@ export type GardeningTask = {
   plants: Plant[];
 };
 
-export type Garden = {
-  id: number;
-  name: string;
-  plants: Plant[];
-  gardeningTasks: GardeningTask[];
-};
+export function getGardens(): Promise<Garden[]> {
+  return apiFetch("/api/gardens");
+}
 
-export type GardenDashboard = {
-  user: User;
-  gardens: Garden[];
-};
+// Returns the id of the new garden.
+export function createGarden(name: string): Promise<number> {
+  return apiFetch("/api/gardens", { method: "POST", body: { name } });
+}
 
-const user: User = { id: 1, email: "gardener@example.com" };
-const watering: GardeningTaskType = { id: 1, name: "Water", category: { id: 1, name: "Care" } };
-const pruning: GardeningTaskType = { id: 2, name: "Cut", category: { id: 1, name: "Care" } };
-const marigold: Plant = { id: 1, plantType: { id: 1, name: "Marigold" } };
-const basil: Plant = { id: 2, plantType: { id: 2, name: "Basil" } };
+export function getPlants(gardenId: number): Promise<Plant[]> {
+  return apiFetch(`/api/plants?garden_id=${gardenId}`);
+}
 
-const gardens: Garden[] = Array.from({ length: 7 }, (_, index) => ({
-  id: index + 1,
-  name: `Garden ${index + 1}`,
-  plants: index === 3 ? [marigold, basil] : [],
-  gardeningTasks: index === 3
-    ? [
-        { id: "7f7ca7f4-4405-4d32-b62c-22cf4fdce703", realizationTime: "2026-10-12T09:00:00Z", gardeningTaskType: watering, plants: [marigold] },
-        { id: "7e4e2ca8-4709-4658-b4c3-2d3323ca1f4c", realizationTime: "2026-10-30T09:00:00Z", gardeningTaskType: pruning, plants: [marigold] },
-      ]
-    : [],
-}));
+// Returns the id of the new plant.
+export function createPlant(gardenId: number, plantTypeId: number): Promise<number> {
+  return apiFetch("/api/plants", { method: "POST", body: { gardenId, plantTypeId } });
+}
 
-export function getGardenDashboard(): GardenDashboard {
-  return { user, gardens };
+export function getPlantTypes(): Promise<PlantType[]> {
+  return apiFetch("/api/plant-types");
 }

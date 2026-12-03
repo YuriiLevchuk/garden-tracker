@@ -24,8 +24,8 @@ export function FlowerDetailsDialog({ plant, tasks }: FlowerDetailsDialogProps) 
   return (
     <DialogContent className="max-w-4xl gap-0 overflow-x-hidden p-0 sm:max-w-4xl">
       <DialogHeader className="p-5 pr-14 sm:p-6 sm:pr-14">
-        <DialogTitle className="text-xl">{plant.plantType.name}</DialogTitle>
-        <DialogDescription>{plant.plantType.name}</DialogDescription>
+        <DialogTitle className="text-xl">{plant.plantType}</DialogTitle>
+        <DialogDescription>{plant.plantType}</DialogDescription>
       </DialogHeader>
 
       <div className="grid gap-5 border-t border-border p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:gap-6">
@@ -56,7 +56,7 @@ export function FlowerDetailsDialog({ plant, tasks }: FlowerDetailsDialogProps) 
         <div className="aspect-square overflow-hidden rounded-lg border border-border bg-muted">
           <img
             src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1000&q=85"
-            alt={`${plant.plantType.name} flowers`}
+            alt={`${plant.plantType} flowers`}
             className="size-full object-cover"
           />
         </div>
