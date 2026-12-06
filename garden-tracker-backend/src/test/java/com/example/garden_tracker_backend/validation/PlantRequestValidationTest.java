@@ -21,7 +21,7 @@ public class PlantRequestValidationTest {
 
     @Test
     public void givenValidPlantRequest_whenValidate_thenNoViolation() {
-        var plantRequest = new PlantRequest(1L, 1L);
+        var plantRequest = new PlantRequest(1, null,1L, 1L);
         var violations = validator.validate(plantRequest);
 
         assertTrue(violations.isEmpty());
@@ -29,7 +29,7 @@ public class PlantRequestValidationTest {
 
     @Test
     public void givenNullGardenId_whenValidate_thenViolate() {
-        var plantRequest = new PlantRequest(null, 1L);
+        var plantRequest = new PlantRequest(1, null,null, 1L);
         var violations = validator.validate(plantRequest);
 
         assertFalse(violations.isEmpty());
@@ -37,7 +37,7 @@ public class PlantRequestValidationTest {
 
     @Test
     public void givenNullPlantTypeId_whenValidate_thenViolate() {
-        var plantRequest = new PlantRequest(1L, null);
+        var plantRequest = new PlantRequest(1, null,1L, null);
         var violations = validator.validate(plantRequest);
 
         assertFalse(violations.isEmpty());
@@ -45,7 +45,7 @@ public class PlantRequestValidationTest {
 
     @Test
     public void givenNegativeGardenId_whenValidate_thenViolate() {
-        var plantRequest = new PlantRequest(-1L, 1L);
+        var plantRequest = new PlantRequest(1, null,-1L, 1L);
         var violations = validator.validate(plantRequest);
 
         assertFalse(violations.isEmpty());
@@ -53,7 +53,23 @@ public class PlantRequestValidationTest {
 
     @Test
     public void givenNegativePlantTypeId_whenValidate_thenViolate() {
-        var plantRequest = new PlantRequest(1L, -1L);
+        var plantRequest = new PlantRequest(1, null,1L, -1L);
+        var violations = validator.validate(plantRequest);
+
+        assertFalse(violations.isEmpty());
+    }
+
+    @Test
+    public void givenNullQuantity_whenValidate_thenViolate() {
+        var plantRequest = new PlantRequest(null, null,1L, 1L);
+        var violations = validator.validate(plantRequest);
+
+        assertFalse(violations.isEmpty());
+    }
+
+    @Test
+    public void givenLessThan1Quantity_whenValidate_thenViolate() {
+        var plantRequest = new PlantRequest(0, null,1L, 1L);
         var violations = validator.validate(plantRequest);
 
         assertFalse(violations.isEmpty());

@@ -17,6 +17,8 @@ public class Plant {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    private Integer quantity;
+    private String description;
     @ManyToOne
     private Garden garden;
     @ManyToOne

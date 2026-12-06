@@ -27,7 +27,7 @@ public class PlantServiceTest {
 
     @Test
     public void whenCreatePlant_thenReturnId() {
-        var plantRequest = new PlantRequest(1L, 1L);
+        var plantRequest = new PlantRequest(1, null, 1L, 1L);
         var plant = Plant.builder()
                 .id(1L)
                 .build();
@@ -45,6 +45,7 @@ public class PlantServiceTest {
                 .name(TEST_PLANT_TYPE_NAME)
                 .build();
         var plant = Plant.builder()
+                .quantity(1)
                 .plantType(plantType)
                 .build();
         var gardenId = 1L;
@@ -52,6 +53,8 @@ public class PlantServiceTest {
         List<PlantResponse> result = plantService.getAllPlants(gardenId);
         assertEquals(1, result.size());
         assertEquals(plant.getId(), result.get(0).id());
+        assertEquals(plant.getQuantity(), result.get(0).quantity());
+        assertEquals(plant.getDescription(), result.get(0).description());
         assertEquals(plant.getPlantType().getName(), result.get(0).plantType());
     }
 

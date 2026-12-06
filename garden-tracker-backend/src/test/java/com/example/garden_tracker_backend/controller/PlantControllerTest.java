@@ -42,7 +42,7 @@ public class PlantControllerTest {
 
     @Test
     public void givenValidRequest_whenCreatePlant_thenStatusCreated() {
-        var request = new PlantRequest(1L, 1L);
+        var request = new PlantRequest(1, null, 1L, 1L);
         when(plantService.createPlant(request)).thenReturn(1L);
         var response = client.post()
                 .uri("/api/plants")
@@ -56,7 +56,7 @@ public class PlantControllerTest {
 
     @Test
     public void givenInvalidRequest_whenCreatePlant_thenStatusBadRequest() {
-        var request = new PlantRequest(-1L, 1L);
+        var request = new PlantRequest(1, null,-1L, 1L);
         var response = client.post()
                 .uri("/api/plants")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -70,7 +70,7 @@ public class PlantControllerTest {
     @Test
     public void givenValidGardenId_whenGetAllPlants_thenStatusOk() {
         var plants = List.of(
-                new PlantResponse(1L, TEST_PLANT_TYPE_NAME)
+                new PlantResponse(1L, 1, null, TEST_PLANT_TYPE_NAME)
         );
         when(plantService.getAllPlants(1L)).thenReturn(plants);
         var response = client.get()

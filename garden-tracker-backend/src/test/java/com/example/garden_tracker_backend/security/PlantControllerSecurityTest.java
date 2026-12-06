@@ -70,7 +70,7 @@ public class PlantControllerSecurityTest extends AuthTest {
                 .uri("/api/plants")
                 .header("Authorization", "Bearer " + jwt)
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(objectMapper.writeValueAsString(new PlantRequest(garden.getId(), 1L)))
+                .body(objectMapper.writeValueAsString(new PlantRequest(1, null, garden.getId(), 1L)))
                 .exchange()
                 .expectStatus().isCreated();
     }
@@ -80,7 +80,7 @@ public class PlantControllerSecurityTest extends AuthTest {
         client.post()
                 .uri("/api/plants")
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(objectMapper.writeValueAsString(new PlantRequest(1L, 1L)))
+                .body(objectMapper.writeValueAsString(new PlantRequest(1, null,1L, 1L)))
                 .exchange()
                 .expectStatus().isUnauthorized();
     }
@@ -91,7 +91,7 @@ public class PlantControllerSecurityTest extends AuthTest {
                 .uri("/api/plants")
                 .header("Authorization", "Bearer " + jwt)
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(objectMapper.writeValueAsString(new PlantRequest(1L, 1L)))
+                .body(objectMapper.writeValueAsString(new PlantRequest(1, null,1L, 1L)))
                 .exchange()
                 .expectStatus().isForbidden();
     }
@@ -107,7 +107,7 @@ public class PlantControllerSecurityTest extends AuthTest {
                 .uri("/api/plants")
                 .header("Authorization", "Bearer " + jwt)
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(objectMapper.writeValueAsString(new PlantRequest(1L, 1L)))
+                .body(objectMapper.writeValueAsString(new PlantRequest(1, null,1L, 1L)))
                 .exchange()
                 .expectStatus().isForbidden();
     }
@@ -165,6 +165,7 @@ public class PlantControllerSecurityTest extends AuthTest {
                 .build();
         gardenRepository.save(garden);
         var plant = Plant.builder()
+                .quantity(1)
                 .garden(garden)
                 .build();
         plantRepository.save(plant);
@@ -200,6 +201,7 @@ public class PlantControllerSecurityTest extends AuthTest {
                 .build();
         gardenRepository.save(garden);
         var plant = Plant.builder()
+                .quantity(1)
                 .garden(garden)
                 .build();
         plantRepository.save(plant);

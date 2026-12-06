@@ -37,6 +37,7 @@ public class PlantRepositoryTest extends IntegrationTest {
                 .name(TEST_GARDEN_NAME)
                 .build();
         var plant = Plant.builder()
+                .quantity(1)
                 .garden(garden)
                 .build();
         gardenRepository.save(garden);
@@ -68,6 +69,7 @@ public class PlantRepositoryTest extends IntegrationTest {
                 .build();
         gardenRepository.save(garden);
         var plant = Plant.builder()
+                .quantity(1)
                 .garden(garden)
                 .build();
         plantRepository.save(plant);
@@ -103,6 +105,7 @@ public class PlantRepositoryTest extends IntegrationTest {
                 .build();
         gardenRepository.save(garden);
         var plant = Plant.builder()
+                .quantity(1)
                 .garden(garden)
                 .build();
         plantRepository.save(plant);
