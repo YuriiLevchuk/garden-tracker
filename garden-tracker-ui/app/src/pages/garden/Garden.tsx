@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Plus, UserRound } from "lucide-react";
 import { Link, useOutletContext, useSearchParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
@@ -18,39 +18,31 @@ import {
   SidebarProvider,
 } from "@/components/ui/sidebar";
 import { logout } from "@/lib/api/auth-api";
-import { getGardens, getPlants, type Garden, type Plant } from "@/lib/api/garden-api";
+import { getPlants, type Plant } from "@/lib/api/garden-api";
 import type { User } from "@/lib/api/shared/types";
 import { FlowerItem } from "@/pages/garden/components/FlowerItem";
 import { AddGardenDialog } from "@/pages/garden/components/AddGardenDialog";
 import { AddPlantButton } from "@/pages/garden/components/AddPlantButton";
+import { useGardens } from "@/hooks/data/useGardens.ts";
 
 export function GardenPage() {
   const user = useOutletContext<User>();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [gardens, setGardens] = useState<Garden[] | null>(null);
+  const { gardens, error: gardensError, reload: reloadGardens } = useGardens();
   const [plants, setPlants] = useState<{ gardenId: number; list: Plant[] } | null>(null);
   const [plantsVersion, setPlantsVersion] = useState(0);
-  const [error, setError] = useState<string | null>(null);
+  const [plantsError, setPlantsError] = useState<string | null>(null);
 
   // The selected garden is kept in the URL (?garden=id), so a refresh keeps it. The first garden is the default.
   const selectedGarden = gardens?.find((garden) => garden.id === Number(searchParams.get("garden"))) ?? gardens?.[0];
   const selectedGardenId = selectedGarden?.id;
-
-  const loadGardens = useCallback(
-    () => getGardens().then(setGardens).catch((cause: Error) => setError(cause.message)),
-    [],
-  );
-
-  useEffect(() => {
-    loadGardens();
-  }, [loadGardens]);
 
   useEffect(() => {
     if (selectedGardenId === undefined) return;
     let ignore = false;
     getPlants(selectedGardenId)
       .then((list) => { if (!ignore) setPlants({ gardenId: selectedGardenId, list }); })
-      .catch((cause: Error) => setError(cause.message));
+      .catch((cause: Error) => setPlantsError(cause.message));
     return () => { ignore = true; };
   }, [selectedGardenId, plantsVersion]);
 
@@ -61,9 +53,9 @@ export function GardenPage() {
     setSearchParams({ garden: String(gardenId) });
   }
 
-  async function handleGardenCreated(gardenId: number) {
-    await loadGardens();
+  function handleGardenCreated(gardenId: number) {
     selectGarden(gardenId);
+    reloadGardens();
   }
 
   const addGardenButton = (
@@ -119,7 +111,7 @@ export function GardenPage() {
       <SidebarInset className="bg-white">
         <Navbar dashboard />
 
-        {error && <p role="alert" className="mx-4 mt-4 rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive sm:mx-8">{error}</p>}
+        {(gardensError || plantsError) && <p role="alert" className="mx-4 mt-4 rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive sm:mx-8">{gardensError?.message ?? plantsError}</p>}
 
         {gardens?.length === 0 && (
           <section className="flex flex-col items-center gap-4 px-4 py-24 text-center">
