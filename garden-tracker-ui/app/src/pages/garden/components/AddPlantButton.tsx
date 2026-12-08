@@ -11,7 +11,8 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { createPlant, getPlantTypes, type Garden, type PlantType } from "@/lib/api/garden-api";
+import { createPlant, type Garden } from "@/lib/api/garden-api";
+import { usePlantTypes } from "@/hooks/data/usePlantTypes";
 
 type AddPlantButtonProps = {
   garden: Garden;
@@ -20,17 +21,13 @@ type AddPlantButtonProps = {
 
 export function AddPlantButton({ garden, onCreated }: AddPlantButtonProps) {
   const [open, setOpen] = useState(false);
-  const [plantTypes, setPlantTypes] = useState<PlantType[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  const { plantTypes, error: plantTypesError } = usePlantTypes(open);
 
   function handleOpenChange(next: boolean) {
     setOpen(next);
     setError(null);
-    // The plant types list is loaded the first time the dialog opens.
-    if (next && plantTypes === null) {
-      getPlantTypes().then(setPlantTypes).catch((cause: Error) => setError(cause.message));
-    }
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -85,7 +82,7 @@ export function AddPlantButton({ garden, onCreated }: AddPlantButtonProps) {
                 <option key={plantType.id} value={plantType.id}>{plantType.name}</option>
               ))}
             </select>
-            {error && <p role="alert" className="mt-2 text-xs text-destructive">{error}</p>}
+            {(error || plantTypesError) && <p role="alert" className="mt-2 text-xs text-destructive">{error ?? plantTypesError?.message}</p>}
           </div>
 
           <DialogFooter>
