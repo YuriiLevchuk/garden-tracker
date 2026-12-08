@@ -1,0 +1,85 @@
+import { useState, type SubmitEvent } from "react";
+import { Plus } from "lucide-react";
+import { Button } from "@/components/ui/button.tsx";
+import {
+  Dialog,
+  DialogContent,
+  DialogTrigger,
+} from "@/components/ui/dialog.tsx";
+import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card.tsx";
+import type { Garden } from "@/lib/api/garden-api.ts";
+import { usePlantTypes } from "@/hooks/data/plants/usePlantTypes.ts";
+import { useCreatePlant } from "@/hooks/data/plants/useCreatePlant.ts";
+import { AddPlantForm } from "@/pages/garden/components/AddPlant/AddPlantForm.tsx";
+
+type AddPlantButtonProps = {
+  garden: Garden;
+  onCreated: () => void;
+};
+
+export function AddPlantButton({ garden, onCreated }: AddPlantButtonProps) {
+  const [open, setOpen] = useState(false);
+  const { plantTypes, error: plantTypesError, reload: reloadPlantTypes } = usePlantTypes(open);
+  const { submit, pending, error, reset } = useCreatePlant();
+
+  function handleOpenChange(next: boolean) {
+    setOpen(next);
+    reset();
+  }
+
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
+    const description = String(form.get("description") ?? "").trim();
+    const created = await submit({
+      gardenId: garden.id,
+      plantTypeId: Number(form.get("plantTypeId")),
+      quantity: Number(form.get("quantity")),
+      description: description || undefined,
+    });
+    if (!created) return;
+
+    formElement.reset();
+    setOpen(false);
+    onCreated();
+  }
+
+  return (
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      <HoverCard>
+        <HoverCardTrigger
+          render={
+            <DialogTrigger
+              render={
+                <Button
+                  type="button"
+                  aria-label="Add plant"
+                  size="icon-lg"
+                  className="fixed right-4 bottom-4 z-20 rounded-lg bg-neutral-900 text-white shadow-lg hover:bg-neutral-700 sm:right-6 sm:bottom-6"
+                />
+              }
+            >
+              <Plus aria-hidden="true" className="size-5" />
+            </DialogTrigger>
+          }
+        />
+        <HoverCardContent side="left" align="end">
+          <p className="font-medium">Add plant</p>
+          <p className="mt-1 text-xs text-muted-foreground">Add a plant to {garden.name}.</p>
+        </HoverCardContent>
+      </HoverCard>
+      <DialogContent>
+        <AddPlantForm
+          gardenName={garden.name}
+          plantTypes={plantTypes}
+          plantTypesError={plantTypesError}
+          mutationError={error}
+          pending={pending}
+          onRetryPlantTypes={reloadPlantTypes}
+          onSubmit={handleSubmit}
+        />
+      </DialogContent>
+    </Dialog>
+  );
+}

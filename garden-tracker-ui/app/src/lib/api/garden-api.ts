@@ -14,7 +14,16 @@ export type PlantType = {
 
 export type Plant = {
   id: number;
+  quantity: number;
+  description: string | null;
   plantType: string;
+};
+
+export type CreatePlantInput = {
+  gardenId: number;
+  plantTypeId: number;
+  quantity: number;
+  description?: string;
 };
 
 export type Category = {
@@ -47,8 +56,8 @@ export function getPlants(gardenId: number): Promise<Plant[]> {
   return apiFetch(`/api/plants?garden_id=${gardenId}`);
 }
 
-export function createPlant(gardenId: number, plantTypeId: number): Promise<number> {
-  return apiFetch("/api/plants", { method: "POST", body: { gardenId, plantTypeId } });
+export function createPlant(input: CreatePlantInput): Promise<number> {
+  return apiFetch("/api/plants", { method: "POST", body: input });
 }
 
 export function getPlantTypes(): Promise<PlantType[]> {

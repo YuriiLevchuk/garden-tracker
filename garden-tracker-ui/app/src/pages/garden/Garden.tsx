@@ -19,10 +19,10 @@ import {
 import { logout } from "@/lib/api/auth-api";
 import type { User } from "@/lib/api/shared/types";
 import { useGardens } from "@/hooks/data/useGardens.ts";
-import { usePlants } from "@/hooks/data/usePlants";
+import { usePlants } from "@/hooks/data/plants/usePlants.ts";
 import { FlowerItem } from "@/pages/garden/components/FlowerItem";
 import { AddGardenDialog } from "@/pages/garden/components/AddGardenDialog";
-import { AddPlantButton } from "@/pages/garden/components/AddPlantButton";
+import { AddPlantButton } from "@/pages/garden/components/AddPlant";
 
 export function GardenPage() {
   const user = useOutletContext<User>();
