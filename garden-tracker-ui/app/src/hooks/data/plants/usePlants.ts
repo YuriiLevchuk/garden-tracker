@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getPlants, type Plant } from "@/lib/api/garden-api";
+import { getPlants, type Plant } from "@/lib/api/garden-api.ts";
 
 type PlantsResult = {
   gardenId: number;

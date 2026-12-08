@@ -14,7 +14,6 @@ type AddPlantFormProps = {
   gardenName: string;
   plantTypes: PlantType[] | null;
   plantTypesError: Error | null;
-  mutationError: Error | null;
   pending: boolean;
   onRetryPlantTypes: () => void;
   onSubmit: (event: SubmitEvent<HTMLFormElement>) => void;
@@ -24,7 +23,6 @@ export function AddPlantForm({
   gardenName,
   plantTypes,
   plantTypesError,
-  mutationError,
   pending,
   onRetryPlantTypes,
   onSubmit,
@@ -86,7 +84,6 @@ export function AddPlantForm({
             <Button type="button" variant="outline" size="xs" onClick={onRetryPlantTypes}>Retry</Button>
           </div>
         )}
-        {mutationError && <p role="alert" className="text-xs text-destructive">{mutationError.message}</p>}
       </div>
 
       <DialogFooter>

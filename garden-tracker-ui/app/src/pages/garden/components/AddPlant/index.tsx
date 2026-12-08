@@ -7,6 +7,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog.tsx";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card.tsx";
+import { message } from "@/components/ui/toast";
 import type { Garden } from "@/lib/api/garden-api.ts";
 import { usePlantTypes } from "@/hooks/data/plants/usePlantTypes.ts";
 import { useCreatePlant } from "@/hooks/data/plants/useCreatePlant.ts";
@@ -20,11 +21,10 @@ type AddPlantButtonProps = {
 export function AddPlantButton({ garden, onCreated }: AddPlantButtonProps) {
   const [open, setOpen] = useState(false);
   const { plantTypes, error: plantTypesError, reload: reloadPlantTypes } = usePlantTypes(open);
-  const { submit, pending, error, reset } = useCreatePlant();
+  const { submit, pending } = useCreatePlant();
 
   function handleOpenChange(next: boolean) {
     setOpen(next);
-    reset();
   }
 
   async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
@@ -32,17 +32,21 @@ export function AddPlantButton({ garden, onCreated }: AddPlantButtonProps) {
     const formElement = event.currentTarget;
     const form = new FormData(formElement);
     const description = String(form.get("description") ?? "").trim();
-    const created = await submit({
+    const result = await submit({
       gardenId: garden.id,
       plantTypeId: Number(form.get("plantTypeId")),
       quantity: Number(form.get("quantity")),
       description: description || undefined,
     });
-    if (!created) return;
+    if (!result.created) {
+      message.error("Could not add plant", result.error.message);
+      return;
+    }
 
     formElement.reset();
     setOpen(false);
     onCreated();
+    message.info("Plant added", `Added to ${garden.name}.`);
   }
 
   return (
@@ -74,7 +78,6 @@ export function AddPlantButton({ garden, onCreated }: AddPlantButtonProps) {
           gardenName={garden.name}
           plantTypes={plantTypes}
           plantTypesError={plantTypesError}
-          mutationError={error}
           pending={pending}
           onRetryPlantTypes={reloadPlantTypes}
           onSubmit={handleSubmit}
