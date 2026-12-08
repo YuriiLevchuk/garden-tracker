@@ -13,7 +13,7 @@ import {
   ItemTitle,
 } from "@/components/ui/item";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import type { GardeningTask, Plant } from "@/lib/garden-api";
+import type { GardeningTask, Plant } from "@/lib/api/garden-api";
 
 type FlowerDetailsDialogProps = {
   plant: Plant;

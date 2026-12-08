@@ -8,7 +8,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { logout } from "@/lib/auth-api";
+import { logout } from "@/lib/api/auth-api";
 import logo from "@/resources/gt-logo.png";
 
 const features = [

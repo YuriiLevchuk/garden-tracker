@@ -8,7 +8,7 @@ import {
   ItemTitle,
 } from "@/components/ui/item";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
-import type { GardeningTask, Plant } from "@/lib/garden-api";
+import type { GardeningTask, Plant } from "@/lib/api/garden-api";
 import { FlowerDetailsDialog } from "@/pages/garden/components/FlowerDetailsDialog";
 
 type FlowerItemProps = {

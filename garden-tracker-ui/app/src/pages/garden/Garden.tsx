@@ -17,8 +17,9 @@ import {
   SidebarMenuItem,
   SidebarProvider,
 } from "@/components/ui/sidebar";
-import { logout } from "@/lib/auth-api";
-import { getGardens, getPlants, type Garden, type Plant, type User } from "@/lib/garden-api";
+import { logout } from "@/lib/api/auth-api";
+import { getGardens, getPlants, type Garden, type Plant } from "@/lib/api/garden-api";
+import type { User } from "@/lib/api/shared/types";
 import { FlowerItem } from "@/pages/garden/components/FlowerItem";
 import { AddGardenDialog } from "@/pages/garden/components/AddGardenDialog";
 import { AddPlantButton } from "@/pages/garden/components/AddPlantButton";
