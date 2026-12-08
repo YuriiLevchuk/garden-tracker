@@ -11,7 +11,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
-import { createPlant, getPlantTypes, type Garden, type PlantType } from "@/lib/garden-api";
+import { createPlant, getPlantTypes, type Garden, type PlantType } from "@/lib/api/garden-api";
 
 type AddPlantButtonProps = {
   garden: Garden;

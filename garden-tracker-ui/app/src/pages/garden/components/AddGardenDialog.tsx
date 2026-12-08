@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { createGarden } from "@/lib/garden-api";
+import { createGarden } from "@/lib/api/garden-api";
 
 type AddGardenDialogProps = {
   trigger: ReactElement;
