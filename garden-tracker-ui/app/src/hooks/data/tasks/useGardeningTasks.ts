@@ -14,6 +14,7 @@ type TasksError = {
 export function useGardeningTasks(gardenId: number | undefined) {
   const [result, setResult] = useState<TasksResult | null>(null);
   const [resultError, setResultError] = useState<TasksError | null>(null);
+  const [reloadVersion, setReloadVersion] = useState(0);
 
   useEffect(() => {
     if (gardenId === undefined) return;
@@ -36,10 +37,11 @@ export function useGardeningTasks(gardenId: number | undefined) {
     return () => {
       active = false;
     };
-  }, [gardenId]);
+  }, [gardenId, reloadVersion]);
 
   return {
     tasks: result !== null && result.gardenId === gardenId ? result.tasks : undefined,
     error: resultError !== null && resultError.gardenId === gardenId ? resultError.error : null,
+    reload: () => setReloadVersion((version) => version + 1),
   };
 }

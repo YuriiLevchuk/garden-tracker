@@ -46,6 +46,13 @@ export type GardeningTask = {
   plants: Plant[];
 };
 
+export type CreateGardeningTaskInput = {
+  realizationTime: string;
+  gardenId: number;
+  gardeningTaskTypeId: number;
+  plantIds: number[];
+};
+
 export function getGardens(): Promise<Garden[]> {
   return apiFetch("/api/gardens");
 }
@@ -68,4 +75,12 @@ export function getPlantTypes(): Promise<PlantType[]> {
 
 export function getGardeningTasks(gardenId: number): Promise<GardeningTask[]> {
   return apiFetch(`/api/gardening-tasks?garden_id=${gardenId}`);
+}
+
+export function getGardeningTaskTypes(): Promise<GardeningTaskType[]> {
+  return apiFetch("/api/gardening-task-types");
+}
+
+export function createGardeningTask(input: CreateGardeningTaskInput): Promise<string> {
+  return apiFetch("/api/gardening-tasks", { method: "POST", body: input });
 }
