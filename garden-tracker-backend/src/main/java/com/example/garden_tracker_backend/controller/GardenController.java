@@ -35,4 +35,11 @@ public class GardenController {
     public GardenResponse getGarden(@PathVariable(name = "id") @PositiveOrZero Long gardenId) {
         return gardenService.getGarden(gardenId);
     }
+
+    @PreAuthorize("@gardenServiceImpl.isOwnedByCurrentUser(#gardenId)")
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteGarden(@PathVariable(name = "id") @PositiveOrZero Long gardenId) {
+        gardenService.deleteGarden(gardenId);
+        return ResponseEntity.noContent().build();
+    }
 }
