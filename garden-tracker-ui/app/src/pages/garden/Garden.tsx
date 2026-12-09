@@ -122,7 +122,7 @@ export function GardenPage() {
             <>
               <h1 className="px-4 pt-6 text-2xl font-bold sm:px-8">{selectedGarden.name}</h1>
             </>
-            <div className="grid gap-6 p-4 sm:p-8 lg:h-[calc(100dvh-10rem)] lg:grid-cols-2 lg:grid-rows-2">
+            <div className="grid gap-6 p-4 sm:p-8 lg:h-[calc(100dvh-10rem)] lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:grid-rows-2">
               <GardenBlock title="Calendar" className="lg:col-start-1 lg:row-span-2 lg:h-full">
                 <GardenCalendar tasks={tasks} />
               </GardenBlock>
@@ -149,7 +149,9 @@ export function GardenPage() {
                       key={plant.id}
                       plant={plant}
                       tasks={tasks?.filter((task) => task.plants.some((taskPlant) => taskPlant.id === plant.id)) ?? []}
+                      garden={selectedGarden}
                       onDeleted={handlePlantDeleted}
+                      onTasksChanged={reloadTasks}
                     />
                   ))}
                 </section>

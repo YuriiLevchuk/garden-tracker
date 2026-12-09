@@ -7,17 +7,19 @@ import {
   ItemTitle,
 } from "@/components/ui/item.tsx";
 import { Dialog, DialogTrigger } from "@/components/ui/dialog.tsx";
-import type { GardeningTask, Plant } from "@/lib/api/garden-api.ts";
+import type { Garden, GardeningTask, Plant } from "@/lib/api/garden-api.ts";
 import { PlantDetailsDialog } from "@/pages/garden/components/PlantsBlock/PlantItem/PlantDetailsDialog.tsx";
 import { PlantIcon } from "@/pages/garden/components/PlantsBlock/PlantItem/PlantIcon.tsx";
 
 type FlowerItemProps = {
   plant: Plant;
   tasks: GardeningTask[];
+  garden: Garden;
   onDeleted: () => void;
+  onTasksChanged: () => void;
 };
 
-export function Index({ plant, tasks, onDeleted }: FlowerItemProps) {
+export function Index({ plant, tasks, garden, onDeleted, onTasksChanged }: FlowerItemProps) {
   const overdueTasks = tasks.filter((task) => new Date(task.realizationTime) < new Date()).length;
   const upcomingTasks = tasks.length - overdueTasks;
 
@@ -43,7 +45,7 @@ export function Index({ plant, tasks, onDeleted }: FlowerItemProps) {
           <span aria-hidden="true" className={`size-3 rounded-full ${overdueTasks > 0 ? "bg-destructive" : upcomingTasks > 0 ? "bg-yellow-500" : "bg-green-700"}`} />
         </ItemActions>
       </DialogTrigger>
-      <PlantDetailsDialog plant={plant} tasks={tasks} onDeleted={onDeleted} />
+      <PlantDetailsDialog plant={plant} tasks={tasks} garden={garden} onDeleted={onDeleted} onTasksChanged={onTasksChanged} />
     </Dialog>
   );
 }

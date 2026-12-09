@@ -13,6 +13,7 @@ import type { GardeningTaskType, Plant } from "@/lib/api/garden-api.ts";
 type AddTaskFormProps = {
   gardenName: string;
   plants: Plant[] | undefined;
+  lockedPlant?: Plant;
   taskTypes: GardeningTaskType[] | null;
   taskTypesError: Error | null;
   pending: boolean;
@@ -23,6 +24,7 @@ type AddTaskFormProps = {
 export function AddTaskForm({
   gardenName,
   plants,
+  lockedPlant,
   taskTypes,
   taskTypesError,
   pending,
@@ -30,7 +32,7 @@ export function AddTaskForm({
   onSubmit,
 }: AddTaskFormProps) {
   const [taskTypeId, setTaskTypeId] = useState("");
-  const [plantIds, setPlantIds] = useState<number[]>([]);
+  const [plantIds, setPlantIds] = useState<number[]>(lockedPlant ? [lockedPlant.id] : []);
   const [plantError, setPlantError] = useState<string | null>(null);
   const selectedTaskType = taskTypes?.find((taskType) => taskType.id === Number(taskTypeId));
 
@@ -53,7 +55,7 @@ export function AddTaskForm({
     await onSubmit({
       realizationTime: String(form.get("realizationTime")),
       gardeningTaskTypeId: selectedTaskType.id,
-      plantIds: selectedTaskType.interactsWithPlants ? plantIds : [],
+      plantIds: selectedTaskType.interactsWithPlants ? (lockedPlant ? [lockedPlant.id] : plantIds) : [],
     });
   }
 
@@ -73,15 +75,14 @@ export function AddTaskForm({
             value={taskTypeId}
             disabled={pending || taskTypes === null}
             onChange={(event) => {
-              const nextTaskType = taskTypes?.find((taskType) => taskType.id === Number(event.target.value));
               setTaskTypeId(event.target.value);
-              setPlantIds(nextTaskType?.interactsWithPlants ? plantIds : []);
+              setPlantIds(lockedPlant ? [lockedPlant.id] : []);
               setPlantError(null);
             }}
             className="mt-1.5 h-8 w-full rounded-lg border border-input bg-transparent px-2 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:opacity-50"
           >
             <option value="" disabled>{taskTypes === null ? "Loading..." : "Choose a task type"}</option>
-            {taskTypes?.map((taskType) => (
+            {taskTypes?.filter((taskType) => !lockedPlant || taskType.interactsWithPlants).map((taskType) => (
               <option key={taskType.id} value={taskType.id}>{taskType.name} ({taskType.category})</option>
             ))}
           </select>
@@ -92,7 +93,12 @@ export function AddTaskForm({
           <Input id="realization-time" name="realizationTime" type="datetime-local" required disabled={pending || taskTypes === null} className="mt-1.5" />
         </div>
 
-        {selectedTaskType?.interactsWithPlants && (
+        {selectedTaskType?.interactsWithPlants && lockedPlant ? (
+          <div>
+            <Label className="text-xs">Plant</Label>
+            <p className="mt-1 text-sm">{lockedPlant.plantType}</p>
+          </div>
+        ) : selectedTaskType?.interactsWithPlants && (
           <fieldset disabled={pending || plants === undefined}>
             <legend className="text-xs font-medium">Plants</legend>
             <p className="mt-1 text-xs text-muted-foreground">Choose the plants this task applies to.</p>

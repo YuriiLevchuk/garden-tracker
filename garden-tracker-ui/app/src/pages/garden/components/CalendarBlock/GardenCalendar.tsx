@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Calendar } from "@/components/ui/calendar.tsx";
+import { Calendar, CalendarDayButton } from "@/components/ui/calendar.tsx";
 import type { GardeningTask } from "@/lib/api/garden-api.ts";
 
 type GardenCalendarProps = {
@@ -7,7 +6,6 @@ type GardenCalendarProps = {
 };
 
 export function GardenCalendar({ tasks }: GardenCalendarProps) {
-  const [selectedDate, setSelectedDate] = useState<Date>();
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const overdueDates = tasks
@@ -20,15 +18,20 @@ export function GardenCalendar({ tasks }: GardenCalendarProps) {
   return (
     <div>
       <Calendar
-        mode="single"
-        selected={selectedDate}
-        onSelect={setSelectedDate}
+        fixedWeeks
+        onDayClick={() => {}}
         modifiers={{ overdue: overdueDates, upcoming: upcomingDates }}
-        modifiersClassNames={{
-          overdue: "text-destructive after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-destructive",
-          upcoming: "after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-amber-500",
+        components={{
+          DayButton: ({ day, ...props }) => {
+            const dayTasks = tasks?.filter((task) => isSameDay(toCalendarDate(task.realizationTime), day.date)) ?? [];
+            const title = dayTasks.length === 0
+              ? undefined
+              : dayTasks.map((task) => `${task.gardeningTaskType} (${formatTime(task.realizationTime)})`).join("\n");
+
+            return <CalendarDayButton day={day} {...props} title={title} />;
+          },
         }}
-        className="mx-auto p-0 [--cell-size:--spacing(10)]"
+        className="mx-auto p-0 [--cell-size:--spacing(9)]"
       />
       <div className="mt-4 flex justify-center gap-3 border-t pt-4 text-xs text-muted-foreground">
         <span className="flex items-center gap-1"><span aria-hidden="true" className="size-2 rounded-full bg-destructive" />Overdue</span>
@@ -41,4 +44,14 @@ export function GardenCalendar({ tasks }: GardenCalendarProps) {
 function toCalendarDate(value: string) {
   const date = new Date(value);
   return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+function isSameDay(first: Date, second: Date) {
+  return first.getFullYear() === second.getFullYear()
+    && first.getMonth() === second.getMonth()
+    && first.getDate() === second.getDate();
+}
+
+function formatTime(value: string) {
+  return new Intl.DateTimeFormat("en", { hour: "numeric", minute: "2-digit" }).format(new Date(value));
 }

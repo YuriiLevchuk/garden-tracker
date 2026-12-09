@@ -11,10 +11,11 @@ import { AddTaskForm } from "@/pages/garden/components/TasksBlock/AddTask/AddTas
 type AddTaskDialogProps = {
   garden: Garden;
   plants: Plant[] | undefined;
+  lockedPlant?: Plant;
   onCreated: () => void;
 };
 
-export function AddTaskDialog({ garden, plants, onCreated }: AddTaskDialogProps) {
+export function AddTaskDialog({ garden, plants, lockedPlant, onCreated }: AddTaskDialogProps) {
   const [open, setOpen] = useState(false);
   const { taskTypes, error: taskTypesError, reload: reloadTaskTypes } = useGardeningTaskTypes(open);
   const { submit, pending } = useCreateGardeningTask();
@@ -45,6 +46,7 @@ export function AddTaskDialog({ garden, plants, onCreated }: AddTaskDialogProps)
         <AddTaskForm
           gardenName={garden.name}
           plants={plants}
+          lockedPlant={lockedPlant}
           taskTypes={taskTypes}
           taskTypesError={taskTypesError}
           pending={pending}

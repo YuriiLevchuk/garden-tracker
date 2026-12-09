@@ -18,18 +18,24 @@ import {
 } from "@/components/ui/item.tsx";
 import { message } from "@/components/ui/toast.tsx";
 import { useDeletePlant } from "@/hooks/data/plants/useDeletePlant.ts";
-import type { GardeningTask, Plant } from "@/lib/api/garden-api.ts";
+import { useDeleteGardeningTask } from "@/hooks/data/tasks/useDeleteGardeningTask.ts";
+import type { Garden, GardeningTask, Plant } from "@/lib/api/garden-api.ts";
+import { AddTaskDialog } from "@/pages/garden/components/TasksBlock/AddTask";
 
 type FlowerDetailsDialogProps = {
   plant: Plant;
   tasks: GardeningTask[];
+  garden: Garden;
   onDeleted: () => void;
+  onTasksChanged: () => void;
 };
 
-export function PlantDetailsDialog({ plant, tasks, onDeleted }: FlowerDetailsDialogProps) {
+export function PlantDetailsDialog({ plant, tasks, garden, onDeleted, onTasksChanged }: FlowerDetailsDialogProps) {
   const [selectedDate, setSelectedDate] = useState<Date>();
   const [confirmingDelete, setConfirmingDelete] = useState(false);
-  const { remove, pending } = useDeletePlant();
+  const [confirmingTaskId, setConfirmingTaskId] = useState<string | null>(null);
+  const { remove: removePlant, pending: plantDeletePending } = useDeletePlant();
+  const { remove: removeTask, pending: taskDeletePending } = useDeleteGardeningTask();
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const overdueDates = tasks
@@ -43,7 +49,7 @@ export function PlantDetailsDialog({ plant, tasks, onDeleted }: FlowerDetailsDia
     : tasks;
 
   async function handleDelete() {
-    const result = await remove(plant.id);
+    const result = await removePlant(plant.id);
     if (!result.deleted) {
       message.error("Could not delete plant", result.error.message);
       return;
@@ -51,6 +57,18 @@ export function PlantDetailsDialog({ plant, tasks, onDeleted }: FlowerDetailsDia
 
     onDeleted();
     message.info("Plant deleted", `${plant.plantType} was deleted.`);
+  }
+
+  async function handleTaskDelete(task: GardeningTask) {
+    const result = await removeTask(task.id);
+    if (!result.deleted) {
+      message.error("Could not delete task", result.error.message);
+      return;
+    }
+
+    setConfirmingTaskId(null);
+    onTasksChanged();
+    message.info("Task deleted", `${task.gardeningTaskType} was deleted.`);
   }
 
   return (
@@ -66,15 +84,18 @@ export function PlantDetailsDialog({ plant, tasks, onDeleted }: FlowerDetailsDia
         {confirmingDelete && (
           <div className="mt-3 flex items-center gap-2">
             <span className="text-xs text-destructive">Delete this plant?</span>
-            <Button type="button" variant="ghost" size="xs" disabled={pending} onClick={() => setConfirmingDelete(false)}>Cancel</Button>
-            <Button type="button" variant="destructive" size="xs" disabled={pending} onClick={handleDelete}>Delete</Button>
+            <Button type="button" variant="ghost" size="xs" disabled={plantDeletePending} onClick={() => setConfirmingDelete(false)}>Cancel</Button>
+            <Button type="button" variant="destructive" size="xs" disabled={plantDeletePending} onClick={handleDelete}>Delete</Button>
           </div>
         )}
       </DialogHeader>
 
       <div className="grid gap-5 border-t border-border p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:gap-6">
         <section aria-labelledby="tasks-heading" className="overflow-hidden rounded-lg border border-border">
-          <h2 id="tasks-heading" className="border-b border-border px-4 py-3 text-sm font-semibold">Tasks</h2>
+          <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
+            <h2 id="tasks-heading" className="text-sm font-semibold">Tasks</h2>
+            <AddTaskDialog garden={garden} plants={[plant]} lockedPlant={plant} onCreated={onTasksChanged} />
+          </div>
           <ItemGroup className="gap-0 p-1">
             {visibleTasks.length === 0 ? (
               <p className="px-3 py-4 text-xs text-muted-foreground">{selectedDate ? "No tasks scheduled for this date." : "No tasks scheduled for this plant."}</p>
@@ -88,7 +109,19 @@ export function PlantDetailsDialog({ plant, tasks, onDeleted }: FlowerDetailsDia
                     <ItemTitle className="text-xs">{task.gardeningTaskType}</ItemTitle>
                     <ItemDescription className="text-xs">{isOverdue ? "Overdue" : "Upcoming"} ({date})</ItemDescription>
                   </ItemContent>
-                  <ItemActions><span aria-hidden="true" className={`size-2.5 rounded-full ${isOverdue ? "bg-destructive" : "bg-yellow-500"}`} /></ItemActions>
+                  <ItemActions className="gap-1">
+                    <span aria-hidden="true" className={`size-2.5 rounded-full ${isOverdue ? "bg-destructive" : "bg-yellow-500"}`} />
+                    {confirmingTaskId === task.id ? (
+                      <span className="flex items-center gap-1">
+                        <Button type="button" variant="ghost" size="xs" disabled={taskDeletePending} onClick={() => setConfirmingTaskId(null)}>Cancel</Button>
+                        <Button type="button" variant="destructive" size="xs" disabled={taskDeletePending} onClick={() => handleTaskDelete(task)}>Delete</Button>
+                      </span>
+                    ) : (
+                      <Button type="button" variant="ghost" size="icon-xs" aria-label={`Delete ${task.gardeningTaskType}`} onClick={() => setConfirmingTaskId(task.id)}>
+                        <Trash2 aria-hidden="true" />
+                      </Button>
+                    )}
+                  </ItemActions>
                 </Item>
               );
             })}
@@ -101,14 +134,11 @@ export function PlantDetailsDialog({ plant, tasks, onDeleted }: FlowerDetailsDia
             {selectedDate && <Button type="button" variant="ghost" size="xs" onClick={() => setSelectedDate(undefined)}>Show all</Button>}
           </div>
           <Calendar
+            fixedWeeks
             mode="single"
             selected={selectedDate}
             onSelect={setSelectedDate}
             modifiers={{ overdue: overdueDates, upcoming: upcomingDates }}
-            modifiersClassNames={{
-              overdue: "text-destructive after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-destructive",
-              upcoming: "after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-amber-500",
-            }}
             className="w-full p-0 [--cell-size:--spacing(10)]"
           />
           <div className="flex justify-center gap-3 border-t border-border px-3 py-3 text-xs text-muted-foreground">

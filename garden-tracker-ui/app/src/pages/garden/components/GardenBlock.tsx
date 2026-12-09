@@ -21,7 +21,7 @@ export function GardenBlock({ title, action, scrollable = false, className, chil
     <Card className={className}>
       <CardHeader className="border-b">
         <CardTitle>{title}</CardTitle>
-        {action && <CardAction>{action}</CardAction>}
+        {action && <CardAction className="flex items-center gap-2">{action}</CardAction>}
       </CardHeader>
       <CardContent className={cn(scrollable && "min-h-0 flex-1 overflow-y-auto")}>{children}</CardContent>
     </Card>
