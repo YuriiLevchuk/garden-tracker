@@ -1,9 +1,5 @@
-import { useState } from "react";
 import { Plus, UserRound } from "lucide-react";
 import { Link, useOutletContext, useSearchParams } from "react-router-dom";
-import { Responsive, useContainerWidth, type ResponsiveLayouts } from "react-grid-layout";
-import "react-grid-layout/css/styles.css";
-import "react-resizable/css/styles.css";
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,34 +29,9 @@ import { GardenBlock } from "@/pages/garden/components/GardenBlock";
 import { GardenCalendar } from "@/pages/garden/components/CalendarBlock/GardenCalendar.tsx";
 import { TaskList } from "@/pages/garden/components/TaskList";
 
-const gardenLayouts = {
-  lg: [
-    { i: "tasks", x: 0, y: 0, w: 6, h: 3 },
-    { i: "calendar", x: 6, y: 0, w: 6, h: 11, minH: 11, maxH: 11, isResizable: false },
-    { i: "plants", x: 0, y: 11, w: 12, h: 8 },
-  ],
-  md: [
-    { i: "tasks", x: 0, y: 0, w: 5, h: 3 },
-    { i: "calendar", x: 5, y: 0, w: 5, h: 11, minH: 11, maxH: 11, isResizable: false },
-    { i: "plants", x: 0, y: 11, w: 10, h: 8 },
-  ],
-  sm: [
-    { i: "tasks", x: 0, y: 0, w: 6, h: 3 },
-    { i: "calendar", x: 0, y: 4, w: 6, h: 11, minH: 11, maxH: 11, isResizable: false },
-    { i: "plants", x: 0, y: 15, w: 6, h: 8 },
-  ],
-  xs: [
-    { i: "tasks", x: 0, y: 0, w: 4, h: 3 },
-    { i: "calendar", x: 0, y: 4, w: 4, h: 11, minH: 11, maxH: 11, isResizable: false },
-    { i: "plants", x: 0, y: 15, w: 4, h: 8 },
-  ],
-};
-
 export function GardenPage() {
   const user = useOutletContext<User>();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { width, containerRef, mounted } = useContainerWidth();
-  const [layouts, setLayouts] = useState<ResponsiveLayouts>(gardenLayouts);
   const { gardens, error: gardensError, reload: reloadGardens } = useGardens();
 
   // The selected garden is kept in the URL (?garden=id), so a refresh keeps it. The first garden is the default.
@@ -68,7 +39,6 @@ export function GardenPage() {
   const selectedGardenId = selectedGarden?.id;
   const { plants, error: plantsError, reload: reloadPlants } = usePlants(selectedGardenId);
   const { tasks, error: tasksError, reload: reloadTasks } = useGardeningTasks(selectedGardenId);
-  const taskHeight = Math.max(3, (tasks?.length ?? 0) * 2 + 2);
 
   function selectGarden(gardenId: number) {
     setSearchParams({ garden: String(gardenId) });
@@ -152,59 +122,38 @@ export function GardenPage() {
             <>
               <h1 className="px-4 pt-6 text-2xl font-bold sm:px-8">{selectedGarden.name}</h1>
             </>
-            <div ref={containerRef} className="p-4 sm:p-8">
-              {mounted && (
-                <Responsive
-                  width={width}
-                  layouts={updateBlockHeight(layouts, "tasks", taskHeight)}
-                  breakpoints={{ lg: 1200, md: 996, sm: 768, xs: 0 }}
-                  cols={{ lg: 12, md: 10, sm: 6, xs: 4 }}
-                  maxRows={24}
-                  rowHeight={20}
-                  margin={[16, 16]}
-                  containerPadding={[0, 0]}
-                  dragConfig={{ handle: ".garden-block-drag-handle", bounded: true }}
-                  resizeConfig={{ enabled: true, handles: ["se"] }}
-                  onLayoutChange={(_, nextLayouts) => setLayouts(nextLayouts)}
-                >
-                  <div key="tasks">
-                    <GardenBlock
-                      title="Tasks"
-                      scrollable
-                      action={
-                        <>
-                          {tasks !== undefined && <span className="text-xs text-muted-foreground">{tasks.length}</span>}
-                          <AddTaskDialog garden={selectedGarden} plants={plants} onCreated={reloadTasks} />
-                        </>
-                      }
-                    >
-                      <TaskList tasks={tasks} onDeleted={reloadTasks} />
-                    </GardenBlock>
-                  </div>
-                  <div key="calendar">
-                    <GardenBlock title="Calendar">
-                      <GardenCalendar tasks={tasks} />
-                    </GardenBlock>
-                  </div>
-                  <div key="plants">
-                    <GardenBlock title="Plants" scrollable>
-                      {plants?.length === 0 && (
-                        <p className="text-sm text-muted-foreground">No plants in this garden yet. Use the + button to add one.</p>
-                      )}
-                      <section aria-label="Plants" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                        {plants?.map((plant) => (
-                          <Index
-                            key={plant.id}
-                            plant={plant}
-                            tasks={tasks?.filter((task) => task.plants.some((taskPlant) => taskPlant.id === plant.id)) ?? []}
-                            onDeleted={handlePlantDeleted}
-                          />
-                        ))}
-                      </section>
-                    </GardenBlock>
-                  </div>
-                </Responsive>
-              )}
+            <div className="grid gap-6 p-4 sm:p-8 lg:h-[calc(100dvh-10rem)] lg:grid-cols-2 lg:grid-rows-2">
+              <GardenBlock title="Calendar" className="lg:col-start-1 lg:row-span-2 lg:h-full">
+                <GardenCalendar tasks={tasks} />
+              </GardenBlock>
+              <GardenBlock
+                title="Tasks"
+                scrollable
+                className="min-h-0 lg:col-start-2 lg:row-start-1 lg:h-full"
+                action={
+                  <>
+                    {tasks !== undefined && <span className="text-xs text-muted-foreground">{tasks.length}</span>}
+                    <AddTaskDialog garden={selectedGarden} plants={plants} onCreated={reloadTasks} />
+                  </>
+                }
+              >
+                <TaskList tasks={tasks} onDeleted={reloadTasks} />
+              </GardenBlock>
+              <GardenBlock title="Plants" scrollable className="min-h-0 lg:col-start-2 lg:row-start-2 lg:h-full">
+                {plants?.length === 0 && (
+                  <p className="text-sm text-muted-foreground">No plants in this garden yet. Use the + button to add one.</p>
+                )}
+                <section aria-label="Plants" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                  {plants?.map((plant) => (
+                    <Index
+                      key={plant.id}
+                      plant={plant}
+                      tasks={tasks?.filter((task) => task.plants.some((taskPlant) => taskPlant.id === plant.id)) ?? []}
+                      onDeleted={handlePlantDeleted}
+                    />
+                  ))}
+                </section>
+              </GardenBlock>
             </div>
           </>
         )}
@@ -214,14 +163,5 @@ export function GardenPage() {
         <AddPlantButton garden={selectedGarden} onCreated={reloadPlants} />
       )}
     </SidebarProvider>
-  );
-}
-
-function updateBlockHeight(layouts: ResponsiveLayouts, blockId: string, height: number): ResponsiveLayouts {
-  return Object.fromEntries(
-    Object.entries(layouts).map(([breakpoint, layout]) => [
-      breakpoint,
-      layout?.map((item) => item.i === blockId ? { ...item, h: height } : item),
-    ]),
   );
 }

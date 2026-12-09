@@ -1,21 +1,21 @@
-import { ChevronDown, Settings } from "lucide-react";
+import { Settings } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+// import {
+//   DropdownMenu,
+//   DropdownMenuContent,
+//   DropdownMenuItem,
+//   DropdownMenuTrigger,
+// } from "@/components/ui/dropdown-menu";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { logout } from "@/lib/api/auth-api";
 import logo from "@/resources/gt-logo.png";
 
-const features = [
-  { name: "Garden Managing", description: "abcd" },
-  { name: "Plant Tracking", description: "abcd" },
-  { name: "Task Calendar", description: "abcd" },
-];
+// const features = [
+//   { name: "Garden Managing", description: "abcd" },
+//   { name: "Plant Tracking", description: "abcd" },
+//   { name: "Task Calendar", description: "abcd" },
+// ];
 
 type NavbarProps = {
   auth?: boolean;
@@ -41,32 +41,32 @@ export function Navbar({ auth = false, dashboard = false }: NavbarProps) {
         </div>
 
         <div className="ml-auto flex shrink-0 items-center gap-1 text-sm font-medium text-black sm:gap-1.5">
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <Button variant="ghost" size="lg" className="hidden md:inline-flex">
-                  Features
-                  <ChevronDown aria-hidden="true" className="size-3.5" />
-                </Button>
-              }
-            />
-            <DropdownMenuContent align="end" className="w-72 p-2">
-              {features.map((feature) => (
-                <DropdownMenuItem
-                  key={feature.name}
-                  render={<Link to={`/#${feature.name.toLowerCase().replaceAll(" ", "-")}`} />}
-                  className="flex-col items-start gap-0 px-3 py-2"
-                >
-                  <span className="text-sm font-medium text-neutral-900">{feature.name}</span>
-                  <span className="text-xs text-neutral-500">{feature.description}</span>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <Button variant="ghost" size="lg" className="hidden md:inline-flex" render={<Link to="/#top" />}>
-            About
-            <ChevronDown aria-hidden="true" className="size-3.5" />
-          </Button>
+          {/*<DropdownMenu>*/}
+          {/*  <DropdownMenuTrigger*/}
+          {/*    render={*/}
+          {/*      <Button variant="ghost" size="lg" className="hidden md:inline-flex">*/}
+          {/*        Features*/}
+          {/*        <ChevronDown aria-hidden="true" className="size-3.5" />*/}
+          {/*      </Button>*/}
+          {/*    }*/}
+          {/*  />*/}
+          {/*  <DropdownMenuContent align="end" className="w-72 p-2">*/}
+          {/*    {features.map((feature) => (*/}
+          {/*      <DropdownMenuItem*/}
+          {/*        key={feature.name}*/}
+          {/*        render={<Link to={`/#${feature.name.toLowerCase().replaceAll(" ", "-")}`} />}*/}
+          {/*        className="flex-col items-start gap-0 px-3 py-2"*/}
+          {/*      >*/}
+          {/*        <span className="text-sm font-medium text-neutral-900">{feature.name}</span>*/}
+          {/*        <span className="text-xs text-neutral-500">{feature.description}</span>*/}
+          {/*      </DropdownMenuItem>*/}
+          {/*    ))}*/}
+          {/*  </DropdownMenuContent>*/}
+          {/*</DropdownMenu>*/}
+          {/*<Button variant="ghost" size="lg" className="hidden md:inline-flex" render={<Link to="/#top" />}>*/}
+          {/*  About*/}
+          {/*  <ChevronDown aria-hidden="true" className="size-3.5" />*/}
+          {/*</Button>*/}
           <Button
             size="lg"
             render={<Link to={action.to} onClick={dashboard ? logout : undefined} />}
