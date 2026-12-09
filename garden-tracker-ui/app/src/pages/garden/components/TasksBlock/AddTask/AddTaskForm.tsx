@@ -1,14 +1,14 @@
 import { useState, type SubmitEvent } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "@/components/ui/button.tsx";
 import {
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import type { GardeningTaskType, Plant } from "@/lib/api/garden-api";
+} from "@/components/ui/dialog.tsx";
+import { Input } from "@/components/ui/input.tsx";
+import { Label } from "@/components/ui/label.tsx";
+import type { GardeningTaskType, Plant } from "@/lib/api/garden-api.ts";
 
 type AddTaskFormProps = {
   gardenName: string;

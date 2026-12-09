@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import { message } from "@/components/ui/toast";
-import { useCreateGardeningTask } from "@/hooks/data/tasks/useCreateGardeningTask";
-import { useGardeningTaskTypes } from "@/hooks/data/tasks/useGardeningTaskTypes";
-import type { Garden, Plant } from "@/lib/api/garden-api";
-import { AddTaskForm } from "@/pages/garden/components/AddTask/AddTaskForm";
+import { Button } from "@/components/ui/button.tsx";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog.tsx";
+import { message } from "@/components/ui/toast.tsx";
+import { useCreateGardeningTask } from "@/hooks/data/tasks/useCreateGardeningTask.ts";
+import { useGardeningTaskTypes } from "@/hooks/data/tasks/useGardeningTaskTypes.ts";
+import type { Garden, Plant } from "@/lib/api/garden-api.ts";
+import { AddTaskForm } from "@/pages/garden/components/TasksBlock/AddTask/AddTaskForm.tsx";
 
 type AddTaskDialogProps = {
   garden: Garden;

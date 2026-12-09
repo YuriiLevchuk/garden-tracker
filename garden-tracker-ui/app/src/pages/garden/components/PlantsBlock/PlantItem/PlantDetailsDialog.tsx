@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
+import { Trash2 } from "lucide-react";
+import { Button } from "@/components/ui/button.tsx";
+import { Calendar } from "@/components/ui/calendar.tsx";
 import {
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog";
+} from "@/components/ui/dialog.tsx";
 import {
   Item,
   ItemActions,
@@ -14,17 +15,21 @@ import {
   ItemDescription,
   ItemGroup,
   ItemTitle,
-} from "@/components/ui/item";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import type { GardeningTask, Plant } from "@/lib/api/garden-api";
+} from "@/components/ui/item.tsx";
+import { message } from "@/components/ui/toast.tsx";
+import { useDeletePlant } from "@/hooks/data/plants/useDeletePlant.ts";
+import type { GardeningTask, Plant } from "@/lib/api/garden-api.ts";
 
 type FlowerDetailsDialogProps = {
   plant: Plant;
   tasks: GardeningTask[];
+  onDeleted: () => void;
 };
 
-export function FlowerDetailsDialog({ plant, tasks }: FlowerDetailsDialogProps) {
+export function PlantDetailsDialog({ plant, tasks, onDeleted }: FlowerDetailsDialogProps) {
   const [selectedDate, setSelectedDate] = useState<Date>();
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const { remove, pending } = useDeletePlant();
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const overdueDates = tasks
@@ -37,36 +42,57 @@ export function FlowerDetailsDialog({ plant, tasks }: FlowerDetailsDialogProps) 
     ? tasks.filter((task) => isSameDay(toCalendarDate(task.realizationTime), selectedDate))
     : tasks;
 
+  async function handleDelete() {
+    const result = await remove(plant.id);
+    if (!result.deleted) {
+      message.error("Could not delete plant", result.error.message);
+      return;
+    }
+
+    onDeleted();
+    message.info("Plant deleted", `${plant.plantType} was deleted.`);
+  }
+
   return (
     <DialogContent className="max-w-4xl gap-0 overflow-x-hidden p-0 sm:max-w-4xl">
       <DialogHeader className="p-5 pr-14 sm:p-6 sm:pr-14">
-        <DialogTitle className="text-xl">{plant.plantType}</DialogTitle>
+        <div className="flex items-center gap-2">
+          <DialogTitle className="text-xl">{plant.plantType}</DialogTitle>
+          <Button type="button" variant="ghost" size="icon-xs" aria-label={`Delete ${plant.plantType}`} onClick={() => setConfirmingDelete(true)}>
+            <Trash2 aria-hidden="true" />
+          </Button>
+        </div>
         <DialogDescription>{plant.plantType}</DialogDescription>
+        {confirmingDelete && (
+          <div className="mt-3 flex items-center gap-2">
+            <span className="text-xs text-destructive">Delete this plant?</span>
+            <Button type="button" variant="ghost" size="xs" disabled={pending} onClick={() => setConfirmingDelete(false)}>Cancel</Button>
+            <Button type="button" variant="destructive" size="xs" disabled={pending} onClick={handleDelete}>Delete</Button>
+          </div>
+        )}
       </DialogHeader>
 
       <div className="grid gap-5 border-t border-border p-5 sm:p-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:gap-6">
         <section aria-labelledby="tasks-heading" className="overflow-hidden rounded-lg border border-border">
           <h2 id="tasks-heading" className="border-b border-border px-4 py-3 text-sm font-semibold">Tasks</h2>
-          <ScrollArea className="h-48 sm:h-56">
-            <ItemGroup className="gap-0 p-1">
-              {visibleTasks.length === 0 ? (
-                <p className="px-3 py-4 text-xs text-muted-foreground">{selectedDate ? "No tasks scheduled for this date." : "No tasks scheduled for this plant."}</p>
-              ) : visibleTasks.map((task) => {
-                const isOverdue = new Date(task.realizationTime) < new Date();
-                const date = new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric" }).format(new Date(task.realizationTime));
+          <ItemGroup className="gap-0 p-1">
+            {visibleTasks.length === 0 ? (
+              <p className="px-3 py-4 text-xs text-muted-foreground">{selectedDate ? "No tasks scheduled for this date." : "No tasks scheduled for this plant."}</p>
+            ) : visibleTasks.map((task) => {
+              const isOverdue = new Date(task.realizationTime) < new Date();
+              const date = new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric" }).format(new Date(task.realizationTime));
 
-                return (
-                  <Item key={task.id} size="sm" className="rounded-md px-3 py-2">
-                    <ItemContent>
-                      <ItemTitle className="text-xs">{task.gardeningTaskType}</ItemTitle>
-                      <ItemDescription className="text-xs">{isOverdue ? "Overdue" : "Upcoming"} ({date})</ItemDescription>
-                    </ItemContent>
-                    <ItemActions><span aria-hidden="true" className={`size-2.5 rounded-full ${isOverdue ? "bg-destructive" : "bg-yellow-500"}`} /></ItemActions>
-                  </Item>
-                );
-              })}
-            </ItemGroup>
-          </ScrollArea>
+              return (
+                <Item key={task.id} size="sm" className="rounded-md px-3 py-2">
+                  <ItemContent>
+                    <ItemTitle className="text-xs">{task.gardeningTaskType}</ItemTitle>
+                    <ItemDescription className="text-xs">{isOverdue ? "Overdue" : "Upcoming"} ({date})</ItemDescription>
+                  </ItemContent>
+                  <ItemActions><span aria-hidden="true" className={`size-2.5 rounded-full ${isOverdue ? "bg-destructive" : "bg-yellow-500"}`} /></ItemActions>
+                </Item>
+              );
+            })}
+          </ItemGroup>
         </section>
 
         <section aria-labelledby="schedule-heading" className="overflow-hidden rounded-lg border border-border">

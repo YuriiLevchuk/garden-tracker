@@ -7,11 +7,11 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog.tsx";
 import { HoverCard, HoverCardContent, HoverCardTrigger } from "@/components/ui/hover-card.tsx";
-import { message } from "@/components/ui/toast";
+import { message } from "@/components/ui/toast.tsx";
 import type { Garden } from "@/lib/api/garden-api.ts";
 import { usePlantTypes } from "@/hooks/data/plants/usePlantTypes.ts";
 import { useCreatePlant } from "@/hooks/data/plants/useCreatePlant.ts";
-import { AddPlantForm } from "@/pages/garden/components/AddPlant/AddPlantForm.tsx";
+import { AddPlantForm } from "@/pages/garden/components/PlantsBlock/AddPlant/AddPlantForm.tsx";
 
 type AddPlantButtonProps = {
   garden: Garden;

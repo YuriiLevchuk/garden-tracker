@@ -5,18 +5,19 @@ import {
   ItemDescription,
   ItemMedia,
   ItemTitle,
-} from "@/components/ui/item";
-import { Dialog, DialogTrigger } from "@/components/ui/dialog";
-import type { GardeningTask, Plant } from "@/lib/api/garden-api";
-import { FlowerDetailsDialog } from "@/pages/garden/components/FlowerDetailsDialog";
-import { PlantIcon } from "@/pages/garden/components/PlantIcon";
+} from "@/components/ui/item.tsx";
+import { Dialog, DialogTrigger } from "@/components/ui/dialog.tsx";
+import type { GardeningTask, Plant } from "@/lib/api/garden-api.ts";
+import { PlantDetailsDialog } from "@/pages/garden/components/PlantsBlock/PlantItem/PlantDetailsDialog.tsx";
+import { PlantIcon } from "@/pages/garden/components/PlantsBlock/PlantItem/PlantIcon.tsx";
 
 type FlowerItemProps = {
   plant: Plant;
   tasks: GardeningTask[];
+  onDeleted: () => void;
 };
 
-export function FlowerItem({ plant, tasks }: FlowerItemProps) {
+export function Index({ plant, tasks, onDeleted }: FlowerItemProps) {
   const overdueTasks = tasks.filter((task) => new Date(task.realizationTime) < new Date()).length;
   const upcomingTasks = tasks.length - overdueTasks;
 
@@ -42,7 +43,7 @@ export function FlowerItem({ plant, tasks }: FlowerItemProps) {
           <span aria-hidden="true" className={`size-3 rounded-full ${overdueTasks > 0 ? "bg-destructive" : upcomingTasks > 0 ? "bg-yellow-500" : "bg-green-700"}`} />
         </ItemActions>
       </DialogTrigger>
-      <FlowerDetailsDialog plant={plant} tasks={tasks} />
+      <PlantDetailsDialog plant={plant} tasks={tasks} onDeleted={onDeleted} />
     </Dialog>
   );
 }

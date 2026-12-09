@@ -69,6 +69,10 @@ export function createPlant(input: CreatePlantInput): Promise<number> {
   return apiFetch("/api/plants", { method: "POST", body: input });
 }
 
+export function deletePlant(id: number): Promise<void> {
+  return apiFetch(`/api/plants/${id}`, { method: "DELETE" });
+}
+
 export function getPlantTypes(): Promise<PlantType[]> {
   return apiFetch("/api/plant-types");
 }
@@ -83,4 +87,8 @@ export function getGardeningTaskTypes(): Promise<GardeningTaskType[]> {
 
 export function createGardeningTask(input: CreateGardeningTaskInput): Promise<string> {
   return apiFetch("/api/gardening-tasks", { method: "POST", body: input });
+}
+
+export function deleteGardeningTask(id: string): Promise<void> {
+  return apiFetch(`/api/gardening-tasks/${id}`, { method: "DELETE" });
 }
