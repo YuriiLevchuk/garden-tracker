@@ -1,7 +1,16 @@
-import { Plus, UserRound } from "lucide-react";
+import { useState } from "react";
+import { Plus, Trash2, UserRound } from "lucide-react";
 import { Link, useOutletContext, useSearchParams } from "react-router-dom";
 import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   Sidebar,
   SidebarContent,
@@ -12,13 +21,14 @@ import {
   SidebarHeader,
   SidebarInset,
   SidebarMenu,
+  SidebarMenuAction,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
 } from "@/components/ui/sidebar";
 import { logout } from "@/lib/api/auth-api";
 import type { User } from "@/lib/api/shared/types";
-import { useGardens } from "@/hooks/data/useGardens.ts";
+import { useGardens } from "@/hooks/data/gardens/useGardens.ts";
 import { usePlants } from "@/hooks/data/plants/usePlants.ts";
 import { useGardeningTasks } from "@/hooks/data/tasks/useGardeningTasks";
 import { Index } from "@/pages/garden/components/PlantsBlock/PlantItem";
@@ -28,11 +38,16 @@ import { AddTaskDialog } from "@/pages/garden/components/TasksBlock/AddTask";
 import { GardenBlock } from "@/pages/garden/components/GardenBlock";
 import { GardenCalendar } from "@/pages/garden/components/CalendarBlock/GardenCalendar.tsx";
 import { TaskList } from "@/pages/garden/components/TaskList";
+import { message } from "@/components/ui/toast";
+import { useDeleteGarden } from "@/hooks/data/gardens/useDeleteGarden.ts";
+import type { Garden } from "@/lib/api/garden-api";
 
 export function GardenPage() {
   const user = useOutletContext<User>();
   const [searchParams, setSearchParams] = useSearchParams();
+  const [gardenToDelete, setGardenToDelete] = useState<Garden | null>(null);
   const { gardens, error: gardensError, reload: reloadGardens } = useGardens();
+  const { remove: removeGarden, pending: gardenDeletePending } = useDeleteGarden();
 
   // The selected garden is kept in the URL (?garden=id), so a refresh keeps it. The first garden is the default.
   const selectedGarden = gardens?.find((garden) => garden.id === Number(searchParams.get("garden"))) ?? gardens?.[0];
@@ -52,6 +67,26 @@ export function GardenPage() {
   function handlePlantDeleted() {
     reloadPlants();
     reloadTasks();
+  }
+
+  async function handleGardenDelete() {
+    if (!gardenToDelete) return;
+
+    const result = await removeGarden(gardenToDelete.id);
+    if (!result.deleted) {
+      message.error("Could not delete garden", result.error.message);
+      return;
+    }
+
+    const remainingGardens = gardens?.filter((garden) => garden.id !== gardenToDelete.id) ?? [];
+    if (selectedGardenId === gardenToDelete.id) {
+      const nextGarden = remainingGardens[0];
+      setSearchParams(nextGarden ? { garden: String(nextGarden.id) } : {});
+    }
+
+    setGardenToDelete(null);
+    reloadGardens();
+    message.info("Garden deleted", `${gardenToDelete.name} and its plants and tasks were deleted.`);
   }
 
   const addGardenButton = (
@@ -96,6 +131,14 @@ export function GardenPage() {
                     >
                       <span>{garden.name}</span>
                     </SidebarMenuButton>
+                    <SidebarMenuAction
+                      showOnHover
+                      aria-label={`Delete ${garden.name}`}
+                      title={`Delete ${garden.name}`}
+                      onClick={() => setGardenToDelete(garden)}
+                    >
+                      <Trash2 aria-hidden="true" />
+                    </SidebarMenuAction>
                   </SidebarMenuItem>
                 ))}
               </SidebarMenu>
@@ -164,6 +207,19 @@ export function GardenPage() {
       {selectedGarden && (
         <AddPlantButton garden={selectedGarden} onCreated={reloadPlants} />
       )}
+
+      <Dialog open={gardenToDelete !== null} onOpenChange={(open) => !open && setGardenToDelete(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Delete {gardenToDelete?.name}?</DialogTitle>
+            <DialogDescription>This permanently deletes the garden, its plants, and all of its tasks.</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button type="button" variant="outline" disabled={gardenDeletePending} onClick={() => setGardenToDelete(null)}>Cancel</Button>
+            <Button type="button" variant="destructive" disabled={gardenDeletePending} onClick={handleGardenDelete}>Delete garden</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </SidebarProvider>
   );
 }

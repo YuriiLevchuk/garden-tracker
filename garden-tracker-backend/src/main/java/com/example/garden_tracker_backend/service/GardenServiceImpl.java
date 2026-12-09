@@ -55,4 +55,12 @@ public class GardenServiceImpl implements GardenService {
                 .map(g -> new GardenResponse(g.getId(), g.getName()))
                 .orElseThrow(() -> new GardenDoesNotExistException(id));
     }
+
+    @Override
+    public void deleteGarden(Long id) {
+        if(gardenRepository.findById(id).isEmpty()) {
+            throw new GardenDoesNotExistException(id);
+        }
+        gardenRepository.deleteById(id);
+    }
 }

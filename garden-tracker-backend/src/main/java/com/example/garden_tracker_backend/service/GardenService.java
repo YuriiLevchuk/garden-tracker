@@ -10,6 +10,7 @@ public interface GardenService {
 
     Long createGarden(GardenRequest gardenRequest);
     List<GardenResponse> getAllGardens();
+    void deleteGarden(Long id);
     Garden getGardenEntity(Long id);
     boolean isOwnedByCurrentUser(Long gardenId);
     GardenResponse getGarden(Long id);
