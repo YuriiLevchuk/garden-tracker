@@ -34,13 +34,15 @@ export type Category = {
 export type GardeningTaskType = {
   id: number;
   name: string;
-  category: Category;
+  interactsWithPlants: boolean;
+  category: string;
 };
 
 export type GardeningTask = {
   id: string;
   realizationTime: string;
-  gardeningTaskType: GardeningTaskType;
+  gardeningTaskType: string;
+  category: string;
   plants: Plant[];
 };
 
@@ -62,4 +64,8 @@ export function createPlant(input: CreatePlantInput): Promise<number> {
 
 export function getPlantTypes(): Promise<PlantType[]> {
   return apiFetch("/api/plant-types");
+}
+
+export function getGardeningTasks(gardenId: number): Promise<GardeningTask[]> {
+  return apiFetch(`/api/gardening-tasks?garden_id=${gardenId}`);
 }

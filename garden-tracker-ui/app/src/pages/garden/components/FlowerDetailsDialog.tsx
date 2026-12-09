@@ -36,16 +36,16 @@ export function FlowerDetailsDialog({ plant, tasks }: FlowerDetailsDialogProps) 
               {tasks.length === 0 ? (
                 <p className="px-3 py-4 text-xs text-muted-foreground">No tasks scheduled for this plant.</p>
               ) : tasks.map((task) => {
-                const isComplete = new Date(task.realizationTime) <= new Date();
+                const isOverdue = new Date(task.realizationTime) < new Date();
                 const date = new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric" }).format(new Date(task.realizationTime));
 
                 return (
                   <Item key={task.id} size="sm" className="rounded-md px-3 py-2">
                     <ItemContent>
-                      <ItemTitle className="text-xs">{task.gardeningTaskType.name}</ItemTitle>
-                      <ItemDescription className="text-xs">{isComplete ? "Completed" : "Planned"} ({date})</ItemDescription>
+                      <ItemTitle className="text-xs">{task.gardeningTaskType}</ItemTitle>
+                      <ItemDescription className="text-xs">{isOverdue ? "Overdue" : "Upcoming"} ({date})</ItemDescription>
                     </ItemContent>
-                    <ItemActions><span aria-hidden="true" className={`size-2.5 rounded-full ${isComplete ? "bg-green-700" : "bg-yellow-500"}`} /></ItemActions>
+                    <ItemActions><span aria-hidden="true" className={`size-2.5 rounded-full ${isOverdue ? "bg-destructive" : "bg-yellow-500"}`} /></ItemActions>
                   </Item>
                 );
               })}

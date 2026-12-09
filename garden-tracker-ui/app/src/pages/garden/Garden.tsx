@@ -20,9 +20,11 @@ import { logout } from "@/lib/api/auth-api";
 import type { User } from "@/lib/api/shared/types";
 import { useGardens } from "@/hooks/data/useGardens.ts";
 import { usePlants } from "@/hooks/data/plants/usePlants.ts";
+import { useGardeningTasks } from "@/hooks/data/tasks/useGardeningTasks";
 import { FlowerItem } from "@/pages/garden/components/FlowerItem";
 import { AddGardenDialog } from "@/pages/garden/components/AddGardenDialog";
 import { AddPlantButton } from "@/pages/garden/components/AddPlant";
+import { TaskList } from "@/pages/garden/components/TaskList";
 
 export function GardenPage() {
   const user = useOutletContext<User>();
@@ -33,6 +35,7 @@ export function GardenPage() {
   const selectedGarden = gardens?.find((garden) => garden.id === Number(searchParams.get("garden"))) ?? gardens?.[0];
   const selectedGardenId = selectedGarden?.id;
   const { plants, error: plantsError, reload: reloadPlants } = usePlants(selectedGardenId);
+  const { tasks, error: tasksError } = useGardeningTasks(selectedGardenId);
 
   function selectGarden(gardenId: number) {
     setSearchParams({ garden: String(gardenId) });
@@ -96,7 +99,7 @@ export function GardenPage() {
       <SidebarInset className="bg-white">
         <Navbar dashboard />
 
-        {(gardensError || plantsError) && <p role="alert" className="mx-4 mt-4 rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive sm:mx-8">{gardensError?.message ?? plantsError?.message}</p>}
+        {(gardensError || plantsError || tasksError) && <p role="alert" className="mx-4 mt-4 rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive sm:mx-8">{gardensError?.message ?? plantsError?.message ?? tasksError?.message}</p>}
 
         {gardens?.length === 0 && (
           <section className="flex flex-col items-center gap-4 px-4 py-24 text-center">
@@ -108,13 +111,20 @@ export function GardenPage() {
 
         {selectedGarden && (
           <>
-            <h1 className="px-4 pt-6 text-2xl font-bold sm:px-8">{selectedGarden.name}</h1>
+            <>
+              <h1 className="px-4 pt-6 text-2xl font-bold sm:px-8">{selectedGarden.name}</h1>
+            </>
+            <TaskList tasks={tasks} />
             {plants?.length === 0 && (
               <p className="px-4 pt-4 text-sm text-muted-foreground sm:px-8">No plants in this garden yet. Use the + button to add one.</p>
             )}
             <section aria-label="Plants" className="grid gap-4 p-4 sm:grid-cols-2 sm:p-8 xl:grid-cols-3">
               {plants?.map((plant) => (
-                <FlowerItem key={plant.id} plant={plant} tasks={[]} />
+                <FlowerItem
+                  key={plant.id}
+                  plant={plant}
+                  tasks={tasks?.filter((task) => task.plants.some((taskPlant) => taskPlant.id === plant.id)) ?? []}
+                />
               ))}
             </section>
           </>

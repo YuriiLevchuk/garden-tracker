@@ -17,7 +17,8 @@ type FlowerItemProps = {
 };
 
 export function FlowerItem({ plant, tasks }: FlowerItemProps) {
-  const pendingTasks = tasks.filter((task) => new Date(task.realizationTime) > new Date()).length;
+  const overdueTasks = tasks.filter((task) => new Date(task.realizationTime) < new Date()).length;
+  const upcomingTasks = tasks.length - overdueTasks;
 
   return (
     <Dialog>
@@ -30,11 +31,15 @@ export function FlowerItem({ plant, tasks }: FlowerItemProps) {
         <ItemContent>
           <ItemTitle>{plant.plantType}</ItemTitle>
           <ItemDescription className="text-xs">
-            {pendingTasks === 0 ? "No pending tasks" : `${pendingTasks} pending ${pendingTasks === 1 ? "task" : "tasks"}`}
+            {overdueTasks > 0
+              ? `${overdueTasks} overdue ${overdueTasks === 1 ? "task" : "tasks"}`
+              : upcomingTasks === 0
+                ? "No scheduled tasks"
+                : `${upcomingTasks} upcoming ${upcomingTasks === 1 ? "task" : "tasks"}`}
           </ItemDescription>
         </ItemContent>
         <ItemActions>
-          <span aria-hidden="true" className={`size-3 rounded-full ${pendingTasks === 0 ? "bg-green-700" : "bg-yellow-500"}`} />
+          <span aria-hidden="true" className={`size-3 rounded-full ${overdueTasks > 0 ? "bg-destructive" : upcomingTasks > 0 ? "bg-yellow-500" : "bg-green-700"}`} />
         </ItemActions>
       </DialogTrigger>
       <FlowerDetailsDialog plant={plant} tasks={tasks} />

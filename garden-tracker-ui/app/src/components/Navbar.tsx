@@ -70,7 +70,7 @@ export function Navbar({ auth = false, dashboard = false }: NavbarProps) {
           <Button
             size="lg"
             render={<Link to={action.to} onClick={dashboard ? logout : undefined} />}
-            className="bg-green-700 text-white hover:bg-green-800"
+            className={dashboard ? "" : "bg-green-700 text-white hover:bg-green-800"}
           >
             {action.label}
           </Button>

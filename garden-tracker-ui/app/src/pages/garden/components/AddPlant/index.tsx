@@ -60,7 +60,10 @@ export function AddPlantButton({ garden, onCreated }: AddPlantButtonProps) {
                   type="button"
                   aria-label="Add plant"
                   size="icon-lg"
-                  className="fixed right-4 bottom-4 z-20 rounded-lg bg-neutral-900 text-white shadow-lg hover:bg-neutral-700 sm:right-6 sm:bottom-6"
+                  className="
+                    fixed right-4 bottom-4 z-20 rounded-lg shadow-lg sm:right-6 sm:bottom-6
+                    bg-green-700 text-white hover:bg-green-800
+                   "
                 />
               }
             >
