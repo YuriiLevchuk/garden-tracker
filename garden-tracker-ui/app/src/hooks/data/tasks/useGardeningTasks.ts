@@ -1,36 +1,36 @@
 import { useEffect, useState } from "react";
-import { getPlants, type Plant } from "@/lib/api/garden-api";
+import { getGardeningTasks, type GardeningTask } from "@/lib/api/garden-api";
 
-type PlantsResult = {
+type TasksResult = {
   gardenId: number;
-  plants: Plant[];
+  tasks: GardeningTask[];
 };
 
-type PlantsError = {
+type TasksError = {
   gardenId: number;
   error: Error;
 };
 
-export function usePlants(gardenId: number | undefined) {
-  const [result, setResult] = useState<PlantsResult | null>(null);
-  const [resultError, setResultError] = useState<PlantsError | null>(null);
+export function useGardeningTasks(gardenId: number | undefined) {
+  const [result, setResult] = useState<TasksResult | null>(null);
+  const [resultError, setResultError] = useState<TasksError | null>(null);
   const [reloadVersion, setReloadVersion] = useState(0);
 
   useEffect(() => {
     if (gardenId === undefined) return;
     let active = true;
 
-    getPlants(gardenId)
-      .then((plants) => {
+    getGardeningTasks(gardenId)
+      .then((tasks) => {
         if (!active) return;
-        setResult({ gardenId, plants });
+        setResult({ gardenId, tasks });
         setResultError(null);
       })
       .catch((cause: unknown) => {
         if (!active) return;
         setResultError({
           gardenId,
-          error: cause instanceof Error ? cause : new Error("Unable to load plants."),
+          error: cause instanceof Error ? cause : new Error("Unable to load tasks."),
         });
       });
 
@@ -40,7 +40,7 @@ export function usePlants(gardenId: number | undefined) {
   }, [gardenId, reloadVersion]);
 
   return {
-    plants: result !== null && result.gardenId === gardenId ? result.plants : undefined,
+    tasks: result !== null && result.gardenId === gardenId ? result.tasks : undefined,
     error: resultError !== null && resultError.gardenId === gardenId ? resultError.error : null,
     reload: () => setReloadVersion((version) => version + 1),
   };

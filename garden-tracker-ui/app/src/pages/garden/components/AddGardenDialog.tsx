@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactElement } from "react";
+import { useState, type ReactElement, type SubmitEvent } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { message } from "@/components/ui/toast";
 import { createGarden } from "@/lib/api/garden-api";
 
 type AddGardenDialogProps = {
@@ -20,27 +21,26 @@ type AddGardenDialogProps = {
 
 export function AddGardenDialog({ trigger, onCreated }: AddGardenDialogProps) {
   const [open, setOpen] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    setError(null);
     setPending(true);
     try {
       const gardenId = await createGarden(String(form.get("name")).trim());
       setOpen(false);
       onCreated(gardenId);
+      message.info("Garden created");
     } catch (cause) {
-      setError((cause as Error).message);
+      message.error("Could not create garden", cause instanceof Error ? cause.message : "Please try again.");
     } finally {
       setPending(false);
     }
   }
 
   return (
-    <Dialog open={open} onOpenChange={(next) => { setOpen(next); setError(null); }}>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger render={trigger} />
       <DialogContent>
         <form onSubmit={handleSubmit} className="grid gap-4">
@@ -52,7 +52,6 @@ export function AddGardenDialog({ trigger, onCreated }: AddGardenDialogProps) {
           <div>
             <Label htmlFor="garden-name" className="text-xs">Name</Label>
             <Input id="garden-name" name="name" placeholder="e.g. Backyard" maxLength={20} required autoFocus className="mt-1.5" />
-            {error && <p role="alert" className="mt-2 text-xs text-destructive">{error}</p>}
           </div>
 
           <DialogFooter>

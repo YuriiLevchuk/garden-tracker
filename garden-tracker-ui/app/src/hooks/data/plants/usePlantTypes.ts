@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getPlantTypes, type PlantType } from "@/lib/api/garden-api";
+import { getPlantTypes, type PlantType } from "@/lib/api/garden-api.ts";
 
 export function usePlantTypes(enabled: boolean) {
   const [plantTypes, setPlantTypes] = useState<PlantType[] | null>(null);

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { message } from "@/components/ui/toast";
 import { getCurrentUser, SESSION_EXPIRED_EVENT } from "@/lib/api/auth-api";
 import type { User } from "@/lib/api/shared/types";
 
@@ -13,7 +14,10 @@ export function RequireAuth() {
   useEffect(() => {
     let ignore = false;
     const handleSessionExpired = () => {
-      if (!ignore) setUser(null);
+      if (!ignore) {
+        message.error("Session expired", "Please sign in again.");
+        setUser(null);
+      }
     };
 
     window.addEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired);

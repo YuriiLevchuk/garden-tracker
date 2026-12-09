@@ -19,10 +19,15 @@ import {
 import { logout } from "@/lib/api/auth-api";
 import type { User } from "@/lib/api/shared/types";
 import { useGardens } from "@/hooks/data/useGardens.ts";
-import { usePlants } from "@/hooks/data/usePlants";
-import { FlowerItem } from "@/pages/garden/components/FlowerItem";
+import { usePlants } from "@/hooks/data/plants/usePlants.ts";
+import { useGardeningTasks } from "@/hooks/data/tasks/useGardeningTasks";
+import { Index } from "@/pages/garden/components/PlantsBlock/PlantItem";
 import { AddGardenDialog } from "@/pages/garden/components/AddGardenDialog";
-import { AddPlantButton } from "@/pages/garden/components/AddPlantButton";
+import { AddPlantButton } from "@/pages/garden/components/PlantsBlock/AddPlant";
+import { AddTaskDialog } from "@/pages/garden/components/TasksBlock/AddTask";
+import { GardenBlock } from "@/pages/garden/components/GardenBlock";
+import { GardenCalendar } from "@/pages/garden/components/CalendarBlock/GardenCalendar.tsx";
+import { TaskList } from "@/pages/garden/components/TaskList";
 
 export function GardenPage() {
   const user = useOutletContext<User>();
@@ -33,6 +38,7 @@ export function GardenPage() {
   const selectedGarden = gardens?.find((garden) => garden.id === Number(searchParams.get("garden"))) ?? gardens?.[0];
   const selectedGardenId = selectedGarden?.id;
   const { plants, error: plantsError, reload: reloadPlants } = usePlants(selectedGardenId);
+  const { tasks, error: tasksError, reload: reloadTasks } = useGardeningTasks(selectedGardenId);
 
   function selectGarden(gardenId: number) {
     setSearchParams({ garden: String(gardenId) });
@@ -41,6 +47,11 @@ export function GardenPage() {
   function handleGardenCreated(gardenId: number) {
     selectGarden(gardenId);
     reloadGardens();
+  }
+
+  function handlePlantDeleted() {
+    reloadPlants();
+    reloadTasks();
   }
 
   const addGardenButton = (
@@ -96,7 +107,7 @@ export function GardenPage() {
       <SidebarInset className="bg-white">
         <Navbar dashboard />
 
-        {(gardensError || plantsError) && <p role="alert" className="mx-4 mt-4 rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive sm:mx-8">{gardensError?.message ?? plantsError?.message}</p>}
+        {(gardensError || plantsError || tasksError) && <p role="alert" className="mx-4 mt-4 rounded-lg border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive sm:mx-8">{gardensError?.message ?? plantsError?.message ?? tasksError?.message}</p>}
 
         {gardens?.length === 0 && (
           <section className="flex flex-col items-center gap-4 px-4 py-24 text-center">
@@ -108,15 +119,44 @@ export function GardenPage() {
 
         {selectedGarden && (
           <>
-            <h1 className="px-4 pt-6 text-2xl font-bold sm:px-8">{selectedGarden.name}</h1>
-            {plants?.length === 0 && (
-              <p className="px-4 pt-4 text-sm text-muted-foreground sm:px-8">No plants in this garden yet. Use the + button to add one.</p>
-            )}
-            <section aria-label="Plants" className="grid gap-4 p-4 sm:grid-cols-2 sm:p-8 xl:grid-cols-3">
-              {plants?.map((plant) => (
-                <FlowerItem key={plant.id} plant={plant} tasks={[]} />
-              ))}
-            </section>
+            <>
+              <h1 className="px-4 pt-6 text-2xl font-bold sm:px-8">{selectedGarden.name}</h1>
+            </>
+            <div className="grid gap-6 p-4 sm:p-8 lg:h-[calc(100dvh-10rem)] lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:grid-rows-2">
+              <GardenBlock title="Calendar" className="lg:col-start-1 lg:row-span-2 lg:h-full">
+                <GardenCalendar tasks={tasks} />
+              </GardenBlock>
+              <GardenBlock
+                title="Tasks"
+                scrollable
+                className="min-h-0 lg:col-start-2 lg:row-start-1 lg:h-full"
+                action={
+                  <>
+                    {tasks !== undefined && <span className="text-xs text-muted-foreground">{tasks.length}</span>}
+                    <AddTaskDialog garden={selectedGarden} plants={plants} onCreated={reloadTasks} />
+                  </>
+                }
+              >
+                <TaskList tasks={tasks} onDeleted={reloadTasks} />
+              </GardenBlock>
+              <GardenBlock title="Plants" scrollable className="min-h-0 lg:col-start-2 lg:row-start-2 lg:h-full">
+                {plants?.length === 0 && (
+                  <p className="text-sm text-muted-foreground">No plants in this garden yet. Use the + button to add one.</p>
+                )}
+                <section aria-label="Plants" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                  {plants?.map((plant) => (
+                    <Index
+                      key={plant.id}
+                      plant={plant}
+                      tasks={tasks?.filter((task) => task.plants.some((taskPlant) => taskPlant.id === plant.id)) ?? []}
+                      garden={selectedGarden}
+                      onDeleted={handlePlantDeleted}
+                      onTasksChanged={reloadTasks}
+                    />
+                  ))}
+                </section>
+              </GardenBlock>
+            </div>
           </>
         )}
       </SidebarInset>

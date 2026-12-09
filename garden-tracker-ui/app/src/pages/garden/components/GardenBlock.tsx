@@ -1,0 +1,29 @@
+import type { ReactNode } from "react";
+import { cn } from "cn";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+type GardenBlockProps = {
+  title: string;
+  action?: ReactNode;
+  scrollable?: boolean;
+  className?: string;
+  children: ReactNode;
+};
+
+export function GardenBlock({ title, action, scrollable = false, className, children }: GardenBlockProps) {
+  return (
+    <Card className={className}>
+      <CardHeader className="border-b">
+        <CardTitle>{title}</CardTitle>
+        {action && <CardAction className="flex items-center gap-2">{action}</CardAction>}
+      </CardHeader>
+      <CardContent className={cn(scrollable && "min-h-0 flex-1 overflow-y-auto")}>{children}</CardContent>
+    </Card>
+  );
+}

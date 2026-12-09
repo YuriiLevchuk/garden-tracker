@@ -14,7 +14,16 @@ export type PlantType = {
 
 export type Plant = {
   id: number;
+  quantity: number;
+  description: string | null;
   plantType: string;
+};
+
+export type CreatePlantInput = {
+  gardenId: number;
+  plantTypeId: number;
+  quantity: number;
+  description?: string;
 };
 
 export type Category = {
@@ -25,14 +34,23 @@ export type Category = {
 export type GardeningTaskType = {
   id: number;
   name: string;
-  category: Category;
+  interactsWithPlants: boolean;
+  category: string;
 };
 
 export type GardeningTask = {
   id: string;
   realizationTime: string;
-  gardeningTaskType: GardeningTaskType;
+  gardeningTaskType: string;
+  category: string;
   plants: Plant[];
+};
+
+export type CreateGardeningTaskInput = {
+  realizationTime: string;
+  gardenId: number;
+  gardeningTaskTypeId: number;
+  plantIds: number[];
 };
 
 export function getGardens(): Promise<Garden[]> {
@@ -47,10 +65,30 @@ export function getPlants(gardenId: number): Promise<Plant[]> {
   return apiFetch(`/api/plants?garden_id=${gardenId}`);
 }
 
-export function createPlant(gardenId: number, plantTypeId: number): Promise<number> {
-  return apiFetch("/api/plants", { method: "POST", body: { gardenId, plantTypeId } });
+export function createPlant(input: CreatePlantInput): Promise<number> {
+  return apiFetch("/api/plants", { method: "POST", body: input });
+}
+
+export function deletePlant(id: number): Promise<void> {
+  return apiFetch(`/api/plants/${id}`, { method: "DELETE" });
 }
 
 export function getPlantTypes(): Promise<PlantType[]> {
   return apiFetch("/api/plant-types");
+}
+
+export function getGardeningTasks(gardenId: number): Promise<GardeningTask[]> {
+  return apiFetch(`/api/gardening-tasks?garden_id=${gardenId}`);
+}
+
+export function getGardeningTaskTypes(): Promise<GardeningTaskType[]> {
+  return apiFetch("/api/gardening-task-types");
+}
+
+export function createGardeningTask(input: CreateGardeningTaskInput): Promise<string> {
+  return apiFetch("/api/gardening-tasks", { method: "POST", body: input });
+}
+
+export function deleteGardeningTask(id: string): Promise<void> {
+  return apiFetch(`/api/gardening-tasks/${id}`, { method: "DELETE" });
 }
