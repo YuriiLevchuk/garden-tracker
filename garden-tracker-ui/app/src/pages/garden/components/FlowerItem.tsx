@@ -1,4 +1,3 @@
-import { Flower2 } from "lucide-react";
 import {
   Item,
   ItemActions,
@@ -10,6 +9,7 @@ import {
 import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import type { GardeningTask, Plant } from "@/lib/api/garden-api";
 import { FlowerDetailsDialog } from "@/pages/garden/components/FlowerDetailsDialog";
+import { PlantIcon } from "@/pages/garden/components/PlantIcon";
 
 type FlowerItemProps = {
   plant: Plant;
@@ -26,7 +26,7 @@ export function FlowerItem({ plant, tasks }: FlowerItemProps) {
         render={<Item variant="outline" className="min-h-24 cursor-pointer bg-white px-5 py-4 shadow-xs transition-shadow hover:shadow-sm" />}
       >
         <ItemMedia variant="icon" className="!self-center !translate-y-0">
-          <Flower2 aria-hidden="true" className="size-7 text-foreground" />
+          <PlantIcon name={plant.plantType} />
         </ItemMedia>
         <ItemContent>
           <ItemTitle>{plant.plantType}</ItemTitle>

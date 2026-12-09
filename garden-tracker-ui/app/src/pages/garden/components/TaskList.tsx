@@ -1,4 +1,5 @@
 import { CalendarDays } from "lucide-react";
+import type { ReactNode } from "react";
 import {
   Item,
   ItemActions,
@@ -12,9 +13,10 @@ import type { GardeningTask } from "@/lib/api/garden-api";
 
 type TaskListProps = {
   tasks: GardeningTask[] | undefined;
+  action?: ReactNode;
 };
 
-export function TaskList({ tasks }: TaskListProps) {
+export function TaskList({ tasks, action }: TaskListProps) {
   const sortedTasks = tasks === undefined
     ? undefined
     : [...tasks].sort((left, right) => new Date(left.realizationTime).getTime() - new Date(right.realizationTime).getTime());
@@ -23,7 +25,10 @@ export function TaskList({ tasks }: TaskListProps) {
     <section aria-labelledby="tasks-heading" className="px-4 pt-6 sm:px-8">
       <div className="mb-3 flex items-baseline justify-between gap-4">
         <h2 id="tasks-heading" className="text-lg font-semibold">Tasks</h2>
-        {tasks !== undefined && <span className="text-xs text-muted-foreground">{tasks.length}</span>}
+        <div className="flex items-center gap-3">
+          {tasks !== undefined && <span className="text-xs text-muted-foreground">{tasks.length}</span>}
+          {action}
+        </div>
       </div>
       <ItemGroup className="rounded-lg border border-border p-1">
         {sortedTasks === undefined ? (

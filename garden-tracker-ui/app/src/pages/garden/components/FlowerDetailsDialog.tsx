@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Calendar } from "@/components/ui/calendar";
 import {
   DialogContent,
   DialogDescription,
@@ -21,6 +24,19 @@ type FlowerDetailsDialogProps = {
 };
 
 export function FlowerDetailsDialog({ plant, tasks }: FlowerDetailsDialogProps) {
+  const [selectedDate, setSelectedDate] = useState<Date>();
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const overdueDates = tasks
+    .filter((task) => new Date(task.realizationTime) < today)
+    .map((task) => toCalendarDate(task.realizationTime));
+  const upcomingDates = tasks
+    .filter((task) => new Date(task.realizationTime) >= today)
+    .map((task) => toCalendarDate(task.realizationTime));
+  const visibleTasks = selectedDate
+    ? tasks.filter((task) => isSameDay(toCalendarDate(task.realizationTime), selectedDate))
+    : tasks;
+
   return (
     <DialogContent className="max-w-4xl gap-0 overflow-x-hidden p-0 sm:max-w-4xl">
       <DialogHeader className="p-5 pr-14 sm:p-6 sm:pr-14">
@@ -33,9 +49,9 @@ export function FlowerDetailsDialog({ plant, tasks }: FlowerDetailsDialogProps) 
           <h2 id="tasks-heading" className="border-b border-border px-4 py-3 text-sm font-semibold">Tasks</h2>
           <ScrollArea className="h-48 sm:h-56">
             <ItemGroup className="gap-0 p-1">
-              {tasks.length === 0 ? (
-                <p className="px-3 py-4 text-xs text-muted-foreground">No tasks scheduled for this plant.</p>
-              ) : tasks.map((task) => {
+              {visibleTasks.length === 0 ? (
+                <p className="px-3 py-4 text-xs text-muted-foreground">{selectedDate ? "No tasks scheduled for this date." : "No tasks scheduled for this plant."}</p>
+              ) : visibleTasks.map((task) => {
                 const isOverdue = new Date(task.realizationTime) < new Date();
                 const date = new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric" }).format(new Date(task.realizationTime));
 
@@ -53,14 +69,39 @@ export function FlowerDetailsDialog({ plant, tasks }: FlowerDetailsDialogProps) 
           </ScrollArea>
         </section>
 
-        <div className="aspect-square overflow-hidden rounded-lg border border-border bg-muted">
-          <img
-            src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=1000&q=85"
-            alt={`${plant.plantType} flowers`}
-            className="size-full object-cover"
+        <section aria-labelledby="schedule-heading" className="overflow-hidden rounded-lg border border-border">
+          <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
+            <h2 id="schedule-heading" className="text-sm font-semibold">Schedule</h2>
+            {selectedDate && <Button type="button" variant="ghost" size="xs" onClick={() => setSelectedDate(undefined)}>Show all</Button>}
+          </div>
+          <Calendar
+            mode="single"
+            selected={selectedDate}
+            onSelect={setSelectedDate}
+            modifiers={{ overdue: overdueDates, upcoming: upcomingDates }}
+            modifiersClassNames={{
+              overdue: "text-destructive after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-destructive",
+              upcoming: "after:absolute after:bottom-1 after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-amber-500",
+            }}
+            className="w-full p-0 [--cell-size:--spacing(10)]"
           />
-        </div>
+          <div className="flex justify-center gap-3 border-t border-border px-3 py-3 text-xs text-muted-foreground">
+            <span className="flex items-center gap-1"><span aria-hidden="true" className="size-2 rounded-full bg-destructive" />Overdue</span>
+            <span className="flex items-center gap-1"><span aria-hidden="true" className="size-2 rounded-full bg-amber-500" />Upcoming</span>
+          </div>
+        </section>
       </div>
     </DialogContent>
   );
+}
+
+function toCalendarDate(value: string) {
+  const date = new Date(value);
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+function isSameDay(first: Date, second: Date) {
+  return first.getFullYear() === second.getFullYear()
+    && first.getMonth() === second.getMonth()
+    && first.getDate() === second.getDate();
 }

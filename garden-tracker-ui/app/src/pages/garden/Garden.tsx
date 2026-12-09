@@ -24,6 +24,7 @@ import { useGardeningTasks } from "@/hooks/data/tasks/useGardeningTasks";
 import { FlowerItem } from "@/pages/garden/components/FlowerItem";
 import { AddGardenDialog } from "@/pages/garden/components/AddGardenDialog";
 import { AddPlantButton } from "@/pages/garden/components/AddPlant";
+import { AddTaskDialog } from "@/pages/garden/components/AddTask";
 import { TaskList } from "@/pages/garden/components/TaskList";
 
 export function GardenPage() {
@@ -35,7 +36,7 @@ export function GardenPage() {
   const selectedGarden = gardens?.find((garden) => garden.id === Number(searchParams.get("garden"))) ?? gardens?.[0];
   const selectedGardenId = selectedGarden?.id;
   const { plants, error: plantsError, reload: reloadPlants } = usePlants(selectedGardenId);
-  const { tasks, error: tasksError } = useGardeningTasks(selectedGardenId);
+  const { tasks, error: tasksError, reload: reloadTasks } = useGardeningTasks(selectedGardenId);
 
   function selectGarden(gardenId: number) {
     setSearchParams({ garden: String(gardenId) });
@@ -114,7 +115,7 @@ export function GardenPage() {
             <>
               <h1 className="px-4 pt-6 text-2xl font-bold sm:px-8">{selectedGarden.name}</h1>
             </>
-            <TaskList tasks={tasks} />
+            <TaskList tasks={tasks} action={<AddTaskDialog garden={selectedGarden} plants={plants} onCreated={reloadTasks} />} />
             {plants?.length === 0 && (
               <p className="px-4 pt-4 text-sm text-muted-foreground sm:px-8">No plants in this garden yet. Use the + button to add one.</p>
             )}
