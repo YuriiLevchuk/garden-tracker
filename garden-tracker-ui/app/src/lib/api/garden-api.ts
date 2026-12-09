@@ -61,6 +61,10 @@ export function createGarden(name: string): Promise<number> {
   return apiFetch("/api/gardens", { method: "POST", body: { name } });
 }
 
+export function deleteGarden(id: number): Promise<void> {
+  return apiFetch(`/api/gardens/${id}`, { method: "DELETE" });
+}
+
 export function getPlants(gardenId: number): Promise<Plant[]> {
   return apiFetch(`/api/plants?garden_id=${gardenId}`);
 }
