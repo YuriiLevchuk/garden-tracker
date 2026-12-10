@@ -1,0 +1,157 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Garden Tracker: Plik źródłowy com/example/garden_tracker_backend/model/GardeningTaskType.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Garden Tracker
+   </div>
+   <div id="projectbrief">Dziennik ogrodu - dokumentacja techniczna</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_gardening_task_type_8java_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">GardeningTaskType.java</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_gardening_task_type_8java.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="keyword">package </span>com.example.garden_tracker_backend.model;</div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">import</span> jakarta.persistence.*;</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">import</span> lombok.*;</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span> </div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">import</span> java.util.List;</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>@Entity</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>@Table(name = <span class="stringliteral">&quot;gardening_task_types&quot;</span>)</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>@Getter</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>@Setter</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>@AllArgsConstructor</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>@NoArgsConstructor</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>@Builder</div>
+<div class="foldopen" id="foldopen00020" data-start="{" data-end="};">
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1model_1_1_gardening_task_type.html">   20</a></span><span class="keyword">public</span> <span class="keyword">class </span><a class="code hl_class" href="classcom_1_1example_1_1garden__tracker__backend_1_1model_1_1_gardening_task_type.html">GardeningTaskType</a> {</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    @Id</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>    @GeneratedValue(strategy = GenerationType.IDENTITY)</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>    <span class="keyword">private</span> Long id;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keyword">private</span> String name;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keyword">private</span> Boolean interactsWithPlants;</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    @ManyToOne</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>    <span class="keyword">private</span> <a class="code hl_class" href="classcom_1_1example_1_1garden__tracker__backend_1_1model_1_1_category.html">Category</a> category;</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    @OneToMany(mappedBy = <span class="stringliteral">&quot;gardeningTaskType&quot;</span>)</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    <span class="keyword">private</span> List&lt;GardeningTask&gt; gardeningTasks;</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>}</div>
+</div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1model_1_1_category_html"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1model_1_1_category.html">com::example::garden_tracker_backend.model.Category</a></div><div class="ttdoc">Kategoria prac ogrodowych, np.</div><div class="ttdef"><b>Definicja</b> <a href="_category_8java_source.html#l00020">Category.java:20</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1model_1_1_gardening_task_type_html"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1model_1_1_gardening_task_type.html">com::example::garden_tracker_backend.model.GardeningTaskType</a></div><div class="ttdoc">Typ pracy ogrodowej, np.</div><div class="ttdef"><b>Definicja</b> <a href="#l00020">GardeningTaskType.java:20</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_194442ccfdda5330a9fc879f923cbd7f.html">com</a></li><li class="navelem"><a href="dir_df6e072f71e8e94883ad111ff515fb27.html">example</a></li><li class="navelem"><a href="dir_09f825efa46ae7b0a61c1b829c9bf52e.html">garden_tracker_backend</a></li><li class="navelem"><a href="dir_6cffb4d234a82ec346d8d72851eb1de3.html">model</a></li><li class="navelem"><a href="_gardening_task_type_8java.html">GardeningTaskType.java</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

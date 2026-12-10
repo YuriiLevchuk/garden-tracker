@@ -1,0 +1,4 @@
+var classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_context_user_provider =
+[
+    [ "getCurrentUser", "classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_context_user_provider.html#a056470a18099e0c4d12d243fa338dd9f", null ]
+];

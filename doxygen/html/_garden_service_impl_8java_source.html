@@ -1,0 +1,220 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Garden Tracker: Plik źródłowy com/example/garden_tracker_backend/service/GardenServiceImpl.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Garden Tracker
+   </div>
+   <div id="projectbrief">Dziennik ogrodu - dokumentacja techniczna</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_garden_service_impl_8java_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">GardenServiceImpl.java</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_garden_service_impl_8java.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="keyword">package </span>com.example.garden_tracker_backend.service;</div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">import</span> com.example.garden_tracker_backend.dto.GardenRequest;</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">import</span> com.example.garden_tracker_backend.dto.GardenResponse;</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">import</span> com.example.garden_tracker_backend.exception.GardenAlreadyExistsException;</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">import</span> com.example.garden_tracker_backend.exception.GardenDoesNotExistException;</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">import</span> com.example.garden_tracker_backend.model.Garden;</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> com.example.garden_tracker_backend.repository.GardenRepository;</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">import</span> lombok.RequiredArgsConstructor;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">import</span> org.springframework.stereotype.Service;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">import</span> java.util.List;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>@Service</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>@RequiredArgsConstructor</div>
+<div class="foldopen" id="foldopen00017" data-start="{" data-end="};">
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html">   17</a></span><span class="keyword">public</span> <span class="keyword">class </span><a class="code hl_class" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html">GardenServiceImpl</a> <span class="keyword">implements</span> <a class="code hl_interface" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service.html">GardenService</a> {</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keyword">private</span> <span class="keyword">final</span> <a class="code hl_interface" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1repository_1_1_garden_repository.html">GardenRepository</a> gardenRepository;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>    <span class="keyword">private</span> <span class="keyword">final</span> <a class="code hl_interface" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_provider.html">UserProvider</a> userProvider;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>    @Override</div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="}">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#a74472a3b99e5c2961c910e952fc841c5">   23</a></span>    <span class="keyword">public</span> Long <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#a74472a3b99e5c2961c910e952fc841c5">createGarden</a>(GardenRequest gardenRequest) {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>        var user = userProvider.getCurrentUser();</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        <span class="keywordflow">if</span>(gardenRepository.existsByNameAndUser(gardenRequest.name(), user)) {</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>            <span class="keywordflow">throw</span> <span class="keyword">new</span> <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_garden_already_exists_exception.html#a4ab81b6bb1c40178c7e08aa04c6d99c2">GardenAlreadyExistsException</a>(gardenRequest.name());</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>        }</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>        var garden = <a class="code hl_class" href="classcom_1_1example_1_1garden__tracker__backend_1_1model_1_1_garden.html">Garden</a>.builder()</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>                .name(gardenRequest.name())</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>                .user(user)</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>                .build();</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>        <span class="keywordflow">return</span> gardenRepository.save(garden).getId();</div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    }</div>
+</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span> </div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>    @Override</div>
+<div class="foldopen" id="foldopen00036" data-start="{" data-end="}">
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#a2813718d5040123688fd8fc6ab9849ce">   36</a></span>    <span class="keyword">public</span> List&lt;GardenResponse&gt; <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#a2813718d5040123688fd8fc6ab9849ce">getAllGardens</a>() {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        <span class="keywordflow">return</span> gardenRepository.findGardensByUser(userProvider.getCurrentUser()).stream()</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>                .map(g -&gt; <span class="keyword">new</span> GardenResponse(g.getId(), g.getName()))</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>                .toList();</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    }</div>
+</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    @Override</div>
+<div class="foldopen" id="foldopen00043" data-start="{" data-end="}">
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#aa8b11a0daf0094221d90fd15fcfe698c">   43</a></span>    <span class="keyword">public</span> <a class="code hl_class" href="classcom_1_1example_1_1garden__tracker__backend_1_1model_1_1_garden.html">Garden</a> <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#aa8b11a0daf0094221d90fd15fcfe698c">getGardenEntity</a>(Long <span class="keywordtype">id</span>) {</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        <span class="keywordflow">return</span> gardenRepository.findById(<span class="keywordtype">id</span>)</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>                .orElseThrow(() -&gt; <span class="keyword">new</span> <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_garden_does_not_exist_exception.html#a32c5769c10aec554219fc6c856f2ddd9">GardenDoesNotExistException</a>(<span class="keywordtype">id</span>));</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    }</div>
+</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    @Override</div>
+<div class="foldopen" id="foldopen00049" data-start="{" data-end="}">
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#a053bde83df17755f94c9b92fee53771e">   49</a></span>    <span class="keyword">public</span> <span class="keywordtype">boolean</span> <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#a053bde83df17755f94c9b92fee53771e">isOwnedByCurrentUser</a>(Long gardenId) {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>        <span class="keywordflow">return</span> gardenRepository.existsByIdAndUser(gardenId, userProvider.getCurrentUser());</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    }</div>
+</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    @Override</div>
+<div class="foldopen" id="foldopen00054" data-start="{" data-end="}">
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#a41c167b4418941665380c9275d4bd70d">   54</a></span>    <span class="keyword">public</span> GardenResponse <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#a41c167b4418941665380c9275d4bd70d">getGarden</a>(Long <span class="keywordtype">id</span>) {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        <span class="keywordflow">return</span> gardenRepository.findById(<span class="keywordtype">id</span>)</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>                .map(g -&gt; <span class="keyword">new</span> GardenResponse(g.getId(), g.getName()))</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                .orElseThrow(() -&gt; <span class="keyword">new</span> <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_garden_does_not_exist_exception.html#a32c5769c10aec554219fc6c856f2ddd9">GardenDoesNotExistException</a>(<span class="keywordtype">id</span>));</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>    }</div>
+</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span> </div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    @Override</div>
+<div class="foldopen" id="foldopen00061" data-start="{" data-end="}">
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#ab8e6c470d50502c11c3a722a1670ab11">   61</a></span>    <span class="keyword">public</span> <span class="keywordtype">void</span> <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#ab8e6c470d50502c11c3a722a1670ab11">deleteGarden</a>(Long <span class="keywordtype">id</span>) {</div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>        <span class="keywordflow">if</span>(gardenRepository.findById(<span class="keywordtype">id</span>).isEmpty()) {</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>            <span class="keywordflow">throw</span> <span class="keyword">new</span> <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_garden_does_not_exist_exception.html#a32c5769c10aec554219fc6c856f2ddd9">GardenDoesNotExistException</a>(<span class="keywordtype">id</span>);</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>        }</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>        gardenRepository.deleteById(<span class="keywordtype">id</span>);</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    }</div>
+</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>}</div>
+</div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_garden_already_exists_exception_html_a4ab81b6bb1c40178c7e08aa04c6d99c2"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_garden_already_exists_exception.html#a4ab81b6bb1c40178c7e08aa04c6d99c2">com::example::garden_tracker_backend.exception.GardenAlreadyExistsException.GardenAlreadyExistsException</a></div><div class="ttdeci">GardenAlreadyExistsException(String name)</div><div class="ttdef"><b>Definicja</b> <a href="_garden_already_exists_exception_8java_source.html#l00006">GardenAlreadyExistsException.java:6</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_garden_does_not_exist_exception_html_a32c5769c10aec554219fc6c856f2ddd9"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_garden_does_not_exist_exception.html#a32c5769c10aec554219fc6c856f2ddd9">com::example::garden_tracker_backend.exception.GardenDoesNotExistException.GardenDoesNotExistException</a></div><div class="ttdeci">GardenDoesNotExistException(Long id)</div><div class="ttdef"><b>Definicja</b> <a href="_garden_does_not_exist_exception_8java_source.html#l00006">GardenDoesNotExistException.java:6</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1model_1_1_garden_html"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1model_1_1_garden.html">com::example::garden_tracker_backend.model.Garden</a></div><div class="ttdoc">Ogród użytkownika (tabela gardens).</div><div class="ttdef"><b>Definicja</b> <a href="_garden_8java_source.html#l00016">Garden.java:16</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl_html"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html">com::example::garden_tracker_backend.service.GardenServiceImpl</a></div><div class="ttdoc">Implementacja GardenService.</div><div class="ttdef"><b>Definicja</b> <a href="#l00017">GardenServiceImpl.java:17</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl_html_a053bde83df17755f94c9b92fee53771e"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#a053bde83df17755f94c9b92fee53771e">com::example::garden_tracker_backend.service.GardenServiceImpl.isOwnedByCurrentUser</a></div><div class="ttdeci">boolean isOwnedByCurrentUser(Long gardenId)</div><div class="ttdoc">Sprawdza, czy ogród należy do zalogowanego użytkownika.</div><div class="ttdef"><b>Definicja</b> <a href="#l00049">GardenServiceImpl.java:49</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl_html_a2813718d5040123688fd8fc6ab9849ce"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#a2813718d5040123688fd8fc6ab9849ce">com::example::garden_tracker_backend.service.GardenServiceImpl.getAllGardens</a></div><div class="ttdeci">List&lt; GardenResponse &gt; getAllGardens()</div><div class="ttdef"><b>Definicja</b> <a href="#l00036">GardenServiceImpl.java:36</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl_html_a41c167b4418941665380c9275d4bd70d"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#a41c167b4418941665380c9275d4bd70d">com::example::garden_tracker_backend.service.GardenServiceImpl.getGarden</a></div><div class="ttdeci">GardenResponse getGarden(Long id)</div><div class="ttdef"><b>Definicja</b> <a href="#l00054">GardenServiceImpl.java:54</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl_html_a74472a3b99e5c2961c910e952fc841c5"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#a74472a3b99e5c2961c910e952fc841c5">com::example::garden_tracker_backend.service.GardenServiceImpl.createGarden</a></div><div class="ttdeci">Long createGarden(GardenRequest gardenRequest)</div><div class="ttdoc">Tworzy ogród zalogowanego użytkownika.</div><div class="ttdef"><b>Definicja</b> <a href="#l00023">GardenServiceImpl.java:23</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl_html_aa8b11a0daf0094221d90fd15fcfe698c"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#aa8b11a0daf0094221d90fd15fcfe698c">com::example::garden_tracker_backend.service.GardenServiceImpl.getGardenEntity</a></div><div class="ttdeci">Garden getGardenEntity(Long id)</div><div class="ttdoc">Pobiera encję ogrodu (do użytku w innych serwisach).</div><div class="ttdef"><b>Definicja</b> <a href="#l00043">GardenServiceImpl.java:43</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl_html_ab8e6c470d50502c11c3a722a1670ab11"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html#ab8e6c470d50502c11c3a722a1670ab11">com::example::garden_tracker_backend.service.GardenServiceImpl.deleteGarden</a></div><div class="ttdeci">void deleteGarden(Long id)</div><div class="ttdoc">Usuwa ogród wraz z jego roślinami i pracami.</div><div class="ttdef"><b>Definicja</b> <a href="#l00061">GardenServiceImpl.java:61</a></div></div>
+<div class="ttc" id="ainterfacecom_1_1example_1_1garden__tracker__backend_1_1repository_1_1_garden_repository_html"><div class="ttname"><a href="interfacecom_1_1example_1_1garden__tracker__backend_1_1repository_1_1_garden_repository.html">com::example::garden_tracker_backend.repository.GardenRepository</a></div><div class="ttdoc">Dostęp do tabeli gardens.</div><div class="ttdef"><b>Definicja</b> <a href="_garden_repository_8java_source.html#l00010">GardenRepository.java:10</a></div></div>
+<div class="ttc" id="ainterfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_html"><div class="ttname"><a href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service.html">com::example::garden_tracker_backend.service.GardenService</a></div><div class="ttdoc">Logika ogrodów.</div><div class="ttdef"><b>Definicja</b> <a href="_garden_service_8java_source.html#l00010">GardenService.java:10</a></div></div>
+<div class="ttc" id="ainterfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_provider_html"><div class="ttname"><a href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_provider.html">com::example::garden_tracker_backend.service.UserProvider</a></div><div class="ttdoc">Dostęp do zalogowanego użytkownika.</div><div class="ttdef"><b>Definicja</b> <a href="_user_provider_8java_source.html#l00006">UserProvider.java:6</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_194442ccfdda5330a9fc879f923cbd7f.html">com</a></li><li class="navelem"><a href="dir_df6e072f71e8e94883ad111ff515fb27.html">example</a></li><li class="navelem"><a href="dir_09f825efa46ae7b0a61c1b829c9bf52e.html">garden_tracker_backend</a></li><li class="navelem"><a href="dir_3f4dad4cb0c145f260b4d817e344b293.html">service</a></li><li class="navelem"><a href="_garden_service_impl_8java.html">GardenServiceImpl.java</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

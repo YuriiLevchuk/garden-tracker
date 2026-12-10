@@ -1,0 +1,215 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Garden Tracker: Dokumentacja klasy com.example.garden_tracker_backend.security.UserDetailsImpl</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Garden Tracker
+   </div>
+   <div id="projectbrief">Dziennik ogrodu - dokumentacja techniczna</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_user_details_impl.html','','classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_user_details_impl-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja klasy com.example.garden_tracker_backend.security.UserDetailsImpl</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Użytkownik aplikacji w postaci wymaganej przez Spring Security (login = e-mail).  
+ <a href="#details">Więcej...</a></p>
+<div class="dynheader">
+Diagram dziedziczenia dla com.example.garden_tracker_backend.security.UserDetailsImpl</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_user_details_impl.png" alt=""/>
+ </div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Metody publiczne</h2></td></tr>
+<tr class="memitem:a0ebb4affa4c5a1d724f8d8b04868bedd" id="r_a0ebb4affa4c5a1d724f8d8b04868bedd"><td class="memItemLeft">Collection&lt;? extends GrantedAuthority &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a0ebb4affa4c5a1d724f8d8b04868bedd">getAuthorities</a> ()</td></tr>
+<tr class="memitem:ad3c19e3837f7379b92b10423dc8cc374" id="r_ad3c19e3837f7379b92b10423dc8cc374"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#ad3c19e3837f7379b92b10423dc8cc374">getPassword</a> ()</td></tr>
+<tr class="memitem:a7045a37635e61c0a0bd5084925e06295" id="r_a7045a37635e61c0a0bd5084925e06295"><td class="memItemLeft">String&#160;</td><td class="memItemRight"><a class="el" href="#a7045a37635e61c0a0bd5084925e06295">getUsername</a> ()</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
+<div class="textblock"><p>Użytkownik aplikacji w postaci wymaganej przez Spring Security (login = e-mail). </p>
+
+<p class="definition">Definicja w linii <a class="el" href="_user_details_impl_8java_source.html#l00016">16</a> pliku <a class="el" href="_user_details_impl_8java_source.html">UserDetailsImpl.java</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="a0ebb4affa4c5a1d724f8d8b04868bedd" name="a0ebb4affa4c5a1d724f8d8b04868bedd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ebb4affa4c5a1d724f8d8b04868bedd">&#9670;&#160;</a></span>getAuthorities()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Collection&lt;? extends GrantedAuthority &gt; com.example.garden_tracker_backend.security.UserDetailsImpl.getAuthorities </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definicja w linii <a class="el" href="_user_details_impl_8java_source.html#l00021">21</a> pliku <a class="el" href="_user_details_impl_8java_source.html">UserDetailsImpl.java</a>.</p>
+
+</div>
+</div>
+<a id="ad3c19e3837f7379b92b10423dc8cc374" name="ad3c19e3837f7379b92b10423dc8cc374"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3c19e3837f7379b92b10423dc8cc374">&#9670;&#160;</a></span>getPassword()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">String com.example.garden_tracker_backend.security.UserDetailsImpl.getPassword </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definicja w linii <a class="el" href="_user_details_impl_8java_source.html#l00026">26</a> pliku <a class="el" href="_user_details_impl_8java_source.html">UserDetailsImpl.java</a>.</p>
+
+</div>
+</div>
+<a id="a7045a37635e61c0a0bd5084925e06295" name="a7045a37635e61c0a0bd5084925e06295"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7045a37635e61c0a0bd5084925e06295">&#9670;&#160;</a></span>getUsername()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">String com.example.garden_tracker_backend.security.UserDetailsImpl.getUsername </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p class="definition">Definicja w linii <a class="el" href="_user_details_impl_8java_source.html#l00031">31</a> pliku <a class="el" href="_user_details_impl_8java_source.html">UserDetailsImpl.java</a>.</p>
+
+</div>
+</div>
+<hr/>Dokumentacja dla tej klasy została wygenerowana z pliku:<ul>
+<li>com/example/garden_tracker_backend/security/<a class="el" href="_user_details_impl_8java_source.html">UserDetailsImpl.java</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacecom.html">com</a></li><li class="navelem"><a href="namespacecom_1_1example.html">example</a></li><li class="navelem"><a href="namespacecom_1_1example_1_1garden__tracker__backend.html">garden_tracker_backend</a></li><li class="navelem"><a href="namespacecom_1_1example_1_1garden__tracker__backend_1_1security.html">security</a></li><li class="navelem"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_user_details_impl.html">UserDetailsImpl</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

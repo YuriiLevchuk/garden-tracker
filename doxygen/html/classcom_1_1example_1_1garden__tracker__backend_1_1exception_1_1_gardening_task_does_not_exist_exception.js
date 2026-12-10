@@ -1,0 +1,4 @@
+var classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_gardening_task_does_not_exist_exception =
+[
+    [ "GardeningTaskDoesNotExistException", "classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_gardening_task_does_not_exist_exception.html#a0b857b63a1f287f817b020f66cf04942", null ]
+];

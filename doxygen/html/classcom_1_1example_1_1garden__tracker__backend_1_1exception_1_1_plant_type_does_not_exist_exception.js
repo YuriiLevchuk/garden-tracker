@@ -1,0 +1,4 @@
+var classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_plant_type_does_not_exist_exception =
+[
+    [ "PlantTypeDoesNotExistException", "classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_plant_type_does_not_exist_exception.html#ab5480aa2904642341d797d2693364856", null ]
+];

@@ -1,0 +1,4 @@
+var _garden_already_exists_exception_8java =
+[
+    [ "com.example.garden_tracker_backend.exception.GardenAlreadyExistsException", "classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_garden_already_exists_exception.html", "classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_garden_already_exists_exception" ]
+];

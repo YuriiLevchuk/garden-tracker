@@ -1,0 +1,233 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Garden Tracker: Plik źródłowy com/example/garden_tracker_backend/security/SecurityConfig.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Garden Tracker
+   </div>
+   <div id="projectbrief">Dziennik ogrodu - dokumentacja techniczna</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_security_config_8java_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">SecurityConfig.java</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_security_config_8java.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="keyword">package </span>com.example.garden_tracker_backend.security;</div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">import</span> jakarta.servlet.DispatcherType;</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">import</span> lombok.RequiredArgsConstructor;</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">import</span> org.springframework.boot.web.servlet.FilterRegistrationBean;</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">import</span> org.springframework.context.annotation.Bean;</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">import</span> org.springframework.context.annotation.Configuration;</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> org.springframework.core.annotation.Order;</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">import</span> org.springframework.http.HttpMethod;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">import</span> org.springframework.http.HttpStatus;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">import</span> org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">import</span> org.springframework.security.config.annotation.web.builders.HttpSecurity;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">import</span> org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">import</span> org.springframework.security.config.http.SessionCreationPolicy;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keyword">import</span> org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">import</span> org.springframework.security.crypto.password.PasswordEncoder;</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keyword">import</span> org.springframework.security.web.SecurityFilterChain;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="keyword">import</span> org.springframework.security.web.authentication.HttpStatusEntryPoint;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keyword">import</span> org.springframework.security.web.authentication.www.BasicAuthenticationFilter;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span><span class="keyword">import</span> org.springframework.web.cors.CorsConfiguration;</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keyword">import</span> org.springframework.web.cors.CorsConfigurationSource;</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span><span class="keyword">import</span> org.springframework.web.cors.UrlBasedCorsConfigurationSource;</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">import</span> java.util.List;</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>@Configuration</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>@EnableMethodSecurity</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>@RequiredArgsConstructor</div>
+<div class="foldopen" id="foldopen00038" data-start="{" data-end="};">
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html">   38</a></span><span class="keyword">public</span> <span class="keyword">class </span><a class="code hl_class" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html">SecurityConfig</a> {</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span> </div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <span class="keyword">private</span> <span class="keyword">final</span> <a class="code hl_class" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_authentication_filter.html">JwtAuthenticationFilter</a> jwtAuthenticationFilter;</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span></div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    @Bean</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    @Order(1)</div>
+<div class="foldopen" id="foldopen00051" data-start="{" data-end="}">
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#ae2180b50c732c4e1eeb773de6a3dca2d">   51</a></span>    public SecurityFilterChain <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#ae2180b50c732c4e1eeb773de6a3dca2d">loginSecurityFilterChain</a>(HttpSecurity http) throws Exception {</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>        http</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>                .securityMatcher(<span class="stringliteral">&quot;/api/auth/login&quot;</span>)</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>                .csrf(AbstractHttpConfigurer::disable)</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                .cors(cors -&gt; cors.configurationSource(<a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#a2db9b8d933991634e5e5423fdfd8ea40">corsConfigurationSource</a>()))</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>                .sessionManagement(session -&gt; session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                .httpBasic(c -&gt; c.authenticationEntryPoint(<span class="keyword">new</span> HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                .authorizeHttpRequests(auth -&gt; auth.anyRequest().authenticated());</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keywordflow">return</span> http.build();</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    }</div>
+</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>    @Bean</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    @Order(2)</div>
+<div class="foldopen" id="foldopen00071" data-start="{" data-end="}">
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#aa57460a37d5ad880fa13ac9609e73849">   71</a></span>    public SecurityFilterChain <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#aa57460a37d5ad880fa13ac9609e73849">securityFilterChain</a>(HttpSecurity http) throws Exception {</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>        <span class="keywordflow">return</span> http</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>                .csrf(AbstractHttpConfigurer::disable)</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>                .cors(cors -&gt; cors.configurationSource(<a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#a2db9b8d933991634e5e5423fdfd8ea40">corsConfigurationSource</a>()))</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>                .sessionManagement(session -&gt; session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>                .authorizeHttpRequests(auth -&gt; auth</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>                        .requestMatchers(<span class="stringliteral">&quot;/swagger-ui.html&quot;</span>, <span class="stringliteral">&quot;/swagger-ui/**&quot;</span>, <span class="stringliteral">&quot;/v3/api-docs/**&quot;</span>, <span class="stringliteral">&quot;/v3/api-docs.yaml&quot;</span>).permitAll()</div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>                        .requestMatchers(HttpMethod.POST, <span class="stringliteral">&quot;/api/users&quot;</span>).permitAll()</div>
+<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                        .anyRequest().authenticated())</div>
+<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>                .addFilterBefore(jwtAuthenticationFilter, BasicAuthenticationFilter.class)</div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>                .exceptionHandling(e -&gt; e.authenticationEntryPoint(<span class="keyword">new</span> HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))</div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>                .build();</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    }</div>
+</div>
+<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span></div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span>    @Bean</div>
+<div class="foldopen" id="foldopen00088" data-start="{" data-end="}">
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#ab92ed08331690e565a007537138b0e28">   88</a></span>    <span class="keyword">public</span> PasswordEncoder <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#ab92ed08331690e565a007537138b0e28">passwordEncoder</a>() {</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>        <span class="keywordflow">return</span> <span class="keyword">new</span> BCryptPasswordEncoder();</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>    }</div>
+</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    @Bean</div>
+<div class="foldopen" id="foldopen00098" data-start="{" data-end="}">
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#a2db9b8d933991634e5e5423fdfd8ea40">   98</a></span>    <span class="keyword">public</span> CorsConfigurationSource <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#a2db9b8d933991634e5e5423fdfd8ea40">corsConfigurationSource</a>() {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>        CorsConfiguration configuration = <span class="keyword">new</span> CorsConfiguration();</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>        configuration.setAllowedOrigins(List.of(<span class="stringliteral">&quot;http://localhost:3000&quot;</span>, <span class="stringliteral">&quot;http://localhost:5173&quot;</span>));</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>        configuration.setAllowedMethods(List.of(<span class="stringliteral">&quot;GET&quot;</span>, <span class="stringliteral">&quot;POST&quot;</span>, <span class="stringliteral">&quot;PUT&quot;</span>, <span class="stringliteral">&quot;DELETE&quot;</span>, <span class="stringliteral">&quot;PATCH&quot;</span>, <span class="stringliteral">&quot;OPTIONS&quot;</span>));</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>        configuration.setAllowedHeaders(List.of(<span class="stringliteral">&quot;*&quot;</span>));</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>        configuration.setAllowCredentials(<span class="keyword">true</span>);</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>        configuration.setMaxAge(3600L);</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>        UrlBasedCorsConfigurationSource source = <span class="keyword">new</span> UrlBasedCorsConfigurationSource();</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>        source.registerCorsConfiguration(<span class="stringliteral">&quot;/**&quot;</span>, configuration);</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>        <span class="keywordflow">return</span> source;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    }</div>
+</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    @Bean</div>
+<div class="foldopen" id="foldopen00117" data-start="{" data-end="}">
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#addb910f58e97f748412f139d5b7f694e">  117</a></span>    <span class="keyword">public</span> FilterRegistrationBean&lt;JwtAuthenticationFilter&gt; <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#addb910f58e97f748412f139d5b7f694e">jwtFilterRegistration</a>() {</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>        FilterRegistrationBean&lt;JwtAuthenticationFilter&gt; registration = <span class="keyword">new</span> FilterRegistrationBean&lt;&gt;(jwtAuthenticationFilter);</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>        registration.setEnabled(<span class="keyword">false</span>);</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>        <span class="keywordflow">return</span> registration;</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>    }</div>
+</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>}</div>
+</div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_authentication_filter_html"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_authentication_filter.html">com::example::garden_tracker_backend.security.JwtAuthenticationFilter</a></div><div class="ttdoc">Filtr uwierzytelniania tokenem JWT.</div><div class="ttdef"><b>Definicja</b> <a href="_jwt_authentication_filter_8java_source.html#l00028">JwtAuthenticationFilter.java:28</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config_html"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html">com::example::garden_tracker_backend.security.SecurityConfig</a></div><div class="ttdoc">Konfiguracja Spring Security.</div><div class="ttdef"><b>Definicja</b> <a href="#l00038">SecurityConfig.java:38</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config_html_a2db9b8d933991634e5e5423fdfd8ea40"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#a2db9b8d933991634e5e5423fdfd8ea40">com::example::garden_tracker_backend.security.SecurityConfig.corsConfigurationSource</a></div><div class="ttdeci">CorsConfigurationSource corsConfigurationSource()</div><div class="ttdoc">Zasady CORS: dozwolone adresy frontendu http://localhost:3000 i http://localhost:5173.</div><div class="ttdef"><b>Definicja</b> <a href="#l00098">SecurityConfig.java:98</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config_html_aa57460a37d5ad880fa13ac9609e73849"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#aa57460a37d5ad880fa13ac9609e73849">com::example::garden_tracker_backend.security.SecurityConfig.securityFilterChain</a></div><div class="ttdeci">SecurityFilterChain securityFilterChain(HttpSecurity http)</div><div class="ttdoc">Łańcuch filtrów dla pozostałych ścieżek: uwierzytelnianie tokenem JWT.</div><div class="ttdef"><b>Definicja</b> <a href="#l00071">SecurityConfig.java:71</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config_html_ab92ed08331690e565a007537138b0e28"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#ab92ed08331690e565a007537138b0e28">com::example::garden_tracker_backend.security.SecurityConfig.passwordEncoder</a></div><div class="ttdeci">PasswordEncoder passwordEncoder()</div><div class="ttdef"><b>Definicja</b> <a href="#l00088">SecurityConfig.java:88</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config_html_addb910f58e97f748412f139d5b7f694e"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#addb910f58e97f748412f139d5b7f694e">com::example::garden_tracker_backend.security.SecurityConfig.jwtFilterRegistration</a></div><div class="ttdeci">FilterRegistrationBean&lt; JwtAuthenticationFilter &gt; jwtFilterRegistration()</div><div class="ttdoc">Wyłącza automatyczną rejestrację filtra JWT jako filtra serwletu, żeby działał tylko w łańcuchu Sprin...</div><div class="ttdef"><b>Definicja</b> <a href="#l00117">SecurityConfig.java:117</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config_html_ae2180b50c732c4e1eeb773de6a3dca2d"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_config.html#ae2180b50c732c4e1eeb773de6a3dca2d">com::example::garden_tracker_backend.security.SecurityConfig.loginSecurityFilterChain</a></div><div class="ttdeci">SecurityFilterChain loginSecurityFilterChain(HttpSecurity http)</div><div class="ttdoc">Łańcuch filtrów dla logowania: wymaga poprawnych danych w nagłówku Basic, w przeciwnym razie 401.</div><div class="ttdef"><b>Definicja</b> <a href="#l00051">SecurityConfig.java:51</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_194442ccfdda5330a9fc879f923cbd7f.html">com</a></li><li class="navelem"><a href="dir_df6e072f71e8e94883ad111ff515fb27.html">example</a></li><li class="navelem"><a href="dir_09f825efa46ae7b0a61c1b829c9bf52e.html">garden_tracker_backend</a></li><li class="navelem"><a href="dir_a8b7fab4669561e09c205ddd7fa3f486.html">security</a></li><li class="navelem"><a href="_security_config_8java.html">SecurityConfig.java</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

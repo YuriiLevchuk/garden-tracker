@@ -1,0 +1,193 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Garden Tracker: Plik źródłowy com/example/garden_tracker_backend/controller/ApplicationExceptionHandler.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Garden Tracker
+   </div>
+   <div id="projectbrief">Dziennik ogrodu - dokumentacja techniczna</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_application_exception_handler_8java_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">ApplicationExceptionHandler.java</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_application_exception_handler_8java.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno"><a class="line" href="namespacecom_1_1example_1_1garden__tracker__backend_1_1controller.html">    1</a></span><span class="keyword">package </span>com.example.garden_tracker_backend.controller;</div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">import</span> <a class="code hl_namespace" href="namespacecom.html">com</a>.<a class="code hl_namespace" href="namespacecom_1_1example.html">example</a>.<a class="code hl_namespace" href="namespacecom_1_1example_1_1garden__tracker__backend.html">garden_tracker_backend</a>.<a class="code hl_package" href="namespacecom_1_1example_1_1garden__tracker__backend_1_1exception.html">exception</a>.<a class="code hl_class" href="classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_application_exception.html">ApplicationException</a>;</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">import</span> <a class="code hl_namespace" href="namespacecom.html">com</a>.<a class="code hl_namespace" href="namespacecom_1_1example.html">example</a>.<a class="code hl_namespace" href="namespacecom_1_1example_1_1garden__tracker__backend.html">garden_tracker_backend</a>.<a class="code hl_package" href="namespacecom_1_1example_1_1garden__tracker__backend_1_1exception.html">exception</a>.ExceptionResponse;</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">import</span> lombok.extern.slf4j.Slf4j;</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">import</span> org.springframework.http.HttpStatus;</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">import</span> org.springframework.http.ResponseEntity;</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> org.springframework.web.bind.MethodArgumentNotValidException;</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">import</span> org.springframework.web.bind.annotation.ExceptionHandler;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">import</span> org.springframework.web.bind.annotation.RestControllerAdvice;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">import</span> org.springframework.web.method.annotation.HandlerMethodValidationException;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">import</span> java.util.ArrayList;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">import</span> java.util.List;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>@RestControllerAdvice</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>@Slf4j</div>
+<div class="foldopen" id="foldopen00024" data-start="{" data-end="};">
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler.html">   24</a></span><span class="keyword">public</span> <span class="keyword">class </span><a class="code hl_class" href="classcom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler.html">ApplicationExceptionHandler</a> {</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span>    @ExceptionHandler(value = <a class="code hl_class" href="classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_application_exception.html">ApplicationException</a>.class)</div>
+<div class="foldopen" id="foldopen00033" data-start="{" data-end="}">
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler.html#a12e1465a1d86ed61d30a0817117cb663">   33</a></span>    public ResponseEntity&lt;ExceptionResponse&gt; <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler.html#a12e1465a1d86ed61d30a0817117cb663">handleApplicationException</a>(<a class="code hl_class" href="classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_application_exception.html">ApplicationException</a> e) {</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>        log.error(<span class="stringliteral">&quot;Application exception thrown: {}&quot;</span>, e.getMessage());</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        <span class="keywordflow">return</span> ResponseEntity.status(HttpStatus.BAD_REQUEST)</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>                .body(<span class="keyword">new</span> ExceptionResponse(e.getMessage()));</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    }</div>
+</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    @ExceptionHandler(value = HandlerMethodValidationException.class)</div>
+<div class="foldopen" id="foldopen00046" data-start="{" data-end="}">
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler.html#a3640e7279868face73b444968e1063c7">   46</a></span>    public ResponseEntity&lt;ExceptionResponse&gt; <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler.html#a3640e7279868face73b444968e1063c7">handleHandlerMethodValidationException</a>(HandlerMethodValidationException e) {</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>        log.error(<span class="stringliteral">&quot;Handler method validation exception thrown: {}&quot;</span>, e.getMessage());</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>        List&lt;String&gt; messages = <span class="keyword">new</span> ArrayList&lt;&gt;();</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>        <span class="keywordflow">for</span>(var p : e.getParameterValidationResults()) {</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>            for(var err : p.getResolvableErrors()) {</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>                messages.add(p.getMethodParameter().getParameterName() + <span class="stringliteral">&quot;: &quot;</span> + err.getDefaultMessage());</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>            }</div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>        }</div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>        <span class="keywordflow">return</span> ResponseEntity.status(HttpStatus.BAD_REQUEST)</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>                .body(<span class="keyword">new</span> ExceptionResponse(String.join(<span class="stringliteral">&quot;, &quot;</span>, messages)));</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>    }</div>
+</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span></div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>    @ExceptionHandler(value = MethodArgumentNotValidException.class)</div>
+<div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler.html#af545762fe675f9a994b185efad463b0a">   65</a></span>    public ResponseEntity&lt;ExceptionResponse&gt; <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler.html#af545762fe675f9a994b185efad463b0a">handleMethodArgumentNotValidException</a>(MethodArgumentNotValidException e) {</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>        log.error(<span class="stringliteral">&quot;Invalid method argument exception thrown: {}&quot;</span>, e.getMessage());</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>        String[] messages = e.getFieldErrors().stream()</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>                .map(fieldError -&gt; fieldError.getField() + <span class="stringliteral">&quot;: &quot;</span> + fieldError.getDefaultMessage())</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>                .toArray(String[]::new);</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>        <span class="keywordflow">return</span> ResponseEntity.status(HttpStatus.BAD_REQUEST)</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>                .body(<span class="keyword">new</span> ExceptionResponse(String.join(<span class="stringliteral">&quot;, &quot;</span>, messages)));</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>    }</div>
+</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>}</div>
+</div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler_html"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler.html">com::example::garden_tracker_backend.controller.ApplicationExceptionHandler</a></div><div class="ttdoc">Globalna obsługa błędów REST API.</div><div class="ttdef"><b>Definicja</b> <a href="#l00024">ApplicationExceptionHandler.java:24</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler_html_a12e1465a1d86ed61d30a0817117cb663"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler.html#a12e1465a1d86ed61d30a0817117cb663">com::example::garden_tracker_backend.controller.ApplicationExceptionHandler.handleApplicationException</a></div><div class="ttdeci">ResponseEntity&lt; ExceptionResponse &gt; handleApplicationException(ApplicationException e)</div><div class="ttdoc">Obsługuje błędy biznesowe, np.</div><div class="ttdef"><b>Definicja</b> <a href="#l00033">ApplicationExceptionHandler.java:33</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler_html_a3640e7279868face73b444968e1063c7"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler.html#a3640e7279868face73b444968e1063c7">com::example::garden_tracker_backend.controller.ApplicationExceptionHandler.handleHandlerMethodValidationException</a></div><div class="ttdeci">ResponseEntity&lt; ExceptionResponse &gt; handleHandlerMethodValidationException(HandlerMethodValidationException e)</div><div class="ttdoc">Obsługuje błędy walidacji parametrów ścieżki i zapytania (np.</div><div class="ttdef"><b>Definicja</b> <a href="#l00046">ApplicationExceptionHandler.java:46</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler_html_af545762fe675f9a994b185efad463b0a"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler.html#af545762fe675f9a994b185efad463b0a">com::example::garden_tracker_backend.controller.ApplicationExceptionHandler.handleMethodArgumentNotValidException</a></div><div class="ttdeci">ResponseEntity&lt; ExceptionResponse &gt; handleMethodArgumentNotValidException(MethodArgumentNotValidException e)</div><div class="ttdoc">Obsługuje błędy walidacji treści żądania (adnotacje w obiektach *Request).</div><div class="ttdef"><b>Definicja</b> <a href="#l00065">ApplicationExceptionHandler.java:65</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_application_exception_html"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_application_exception.html">com::example::garden_tracker_backend.exception.ApplicationException</a></div><div class="ttdoc">Bazowa klasa błędów biznesowych aplikacji.</div><div class="ttdef"><b>Definicja</b> <a href="_application_exception_8java_source.html#l00010">ApplicationException.java:10</a></div></div>
+<div class="ttc" id="anamespacecom_1_1example_1_1garden__tracker__backend_1_1exception_html"><div class="ttname"><a href="namespacecom_1_1example_1_1garden__tracker__backend_1_1exception.html">com::example::garden_tracker_backend.exception</a></div><div class="ttdoc">Wyjątki biznesowe aplikacji.</div><div class="ttdef"><b>Definicja</b> <a href="_application_exception_8java_source.html#l00001">ApplicationException.java:1</a></div></div>
+<div class="ttc" id="anamespacecom_1_1example_1_1garden__tracker__backend_html"><div class="ttname"><a href="namespacecom_1_1example_1_1garden__tracker__backend.html">com::example::garden_tracker_backend</a></div><div class="ttdoc">Backend aplikacji Garden Tracker (Dziennik ogrodu) - REST API w Spring Boot.</div></div>
+<div class="ttc" id="anamespacecom_1_1example_html"><div class="ttname"><a href="namespacecom_1_1example.html">com::example</a></div><div class="ttdoc">Przestrzeń nazw projektu.</div></div>
+<div class="ttc" id="anamespacecom_html"><div class="ttname"><a href="namespacecom.html">com</a></div><div class="ttdoc">Przestrzeń nazw projektu.</div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_194442ccfdda5330a9fc879f923cbd7f.html">com</a></li><li class="navelem"><a href="dir_df6e072f71e8e94883ad111ff515fb27.html">example</a></li><li class="navelem"><a href="dir_09f825efa46ae7b0a61c1b829c9bf52e.html">garden_tracker_backend</a></li><li class="navelem"><a href="dir_ee1862c3316ff179c41aa426653c5109.html">controller</a></li><li class="navelem"><a href="_application_exception_handler_8java.html">ApplicationExceptionHandler.java</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

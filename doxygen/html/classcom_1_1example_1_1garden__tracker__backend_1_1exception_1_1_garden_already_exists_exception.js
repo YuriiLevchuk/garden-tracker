@@ -1,0 +1,4 @@
+var classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_garden_already_exists_exception =
+[
+    [ "GardenAlreadyExistsException", "classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_garden_already_exists_exception.html#a4ab81b6bb1c40178c7e08aa04c6d99c2", null ]
+];

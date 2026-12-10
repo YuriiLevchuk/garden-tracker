@@ -1,0 +1,178 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Garden Tracker: Plik źródłowy com/example/garden_tracker_backend/service/UserServiceImpl.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Garden Tracker
+   </div>
+   <div id="projectbrief">Dziennik ogrodu - dokumentacja techniczna</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_user_service_impl_8java_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">UserServiceImpl.java</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_user_service_impl_8java.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="keyword">package </span>com.example.garden_tracker_backend.service;</div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">import</span> com.example.garden_tracker_backend.dto.UserRequest;</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">import</span> com.example.garden_tracker_backend.dto.UserResponse;</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">import</span> com.example.garden_tracker_backend.exception.EmailAlreadyExistsException;</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">import</span> com.example.garden_tracker_backend.model.User;</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">import</span> com.example.garden_tracker_backend.repository.UserRepository;</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> lombok.RequiredArgsConstructor;</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="keyword">import</span> org.springframework.security.crypto.password.PasswordEncoder;</div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">import</span> org.springframework.stereotype.Service;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>@Service</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>@RequiredArgsConstructor</div>
+<div class="foldopen" id="foldopen00015" data-start="{" data-end="};">
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service_impl.html">   15</a></span><span class="keyword">public</span> <span class="keyword">class </span><a class="code hl_class" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service_impl.html">UserServiceImpl</a> <span class="keyword">implements</span> <a class="code hl_interface" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service.html">UserService</a> {</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>    <span class="keyword">private</span> <span class="keyword">final</span> <a class="code hl_interface" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1repository_1_1_user_repository.html">UserRepository</a> userRepository;</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>    <span class="keyword">private</span> <span class="keyword">final</span> <a class="code hl_interface" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_provider.html">UserProvider</a> userProvider;</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>    <span class="keyword">private</span> <span class="keyword">final</span> PasswordEncoder passwordEncoder;</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>    @Override</div>
+<div class="foldopen" id="foldopen00022" data-start="{" data-end="}">
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service_impl.html#aa1d5cb05d8568bf47e3230d19168ae59">   22</a></span>    <span class="keyword">public</span> Long <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service_impl.html#aa1d5cb05d8568bf47e3230d19168ae59">createUser</a>(UserRequest userRequest) {</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>        <span class="keywordflow">if</span>(userRepository.findByEmail(userRequest.email()).isPresent()) {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span>            <span class="keywordflow">throw</span> <span class="keyword">new</span> <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_email_already_exists_exception.html#a346580b8d533d88348ff4cfa1c794718">EmailAlreadyExistsException</a>(userRequest.email());</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>        }</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>        var user = <a class="code hl_class" href="classcom_1_1example_1_1garden__tracker__backend_1_1model_1_1_user.html">User</a>.builder()</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>                .email(userRequest.email())</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>                .password(passwordEncoder.encode(userRequest.password()))</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>                .build();</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>        <span class="keywordflow">return</span> userRepository.save(user).getId();</div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    }</div>
+</div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>    @Override</div>
+<div class="foldopen" id="foldopen00034" data-start="{" data-end="}">
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service_impl.html#aec536bedd34ba7cd73788917b276ebd7">   34</a></span>    <span class="keyword">public</span> UserResponse <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service_impl.html#aec536bedd34ba7cd73788917b276ebd7">getCurrentUser</a>() {</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>        var user = userProvider.getCurrentUser();</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>        <span class="keywordflow">return</span> <span class="keyword">new</span> UserResponse(user.getId(), user.getEmail());</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>    }</div>
+</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>}</div>
+</div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_email_already_exists_exception_html_a346580b8d533d88348ff4cfa1c794718"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_email_already_exists_exception.html#a346580b8d533d88348ff4cfa1c794718">com::example::garden_tracker_backend.exception.EmailAlreadyExistsException.EmailAlreadyExistsException</a></div><div class="ttdeci">EmailAlreadyExistsException(String email)</div><div class="ttdef"><b>Definicja</b> <a href="_email_already_exists_exception_8java_source.html#l00006">EmailAlreadyExistsException.java:6</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1model_1_1_user_html"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1model_1_1_user.html">com::example::garden_tracker_backend.model.User</a></div><div class="ttdoc">Użytkownik aplikacji (tabela users).</div><div class="ttdef"><b>Definicja</b> <a href="_user_8java_source.html#l00016">User.java:16</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service_impl_html"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service_impl.html">com::example::garden_tracker_backend.service.UserServiceImpl</a></div><div class="ttdoc">Implementacja UserService.</div><div class="ttdef"><b>Definicja</b> <a href="#l00015">UserServiceImpl.java:15</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service_impl_html_aa1d5cb05d8568bf47e3230d19168ae59"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service_impl.html#aa1d5cb05d8568bf47e3230d19168ae59">com::example::garden_tracker_backend.service.UserServiceImpl.createUser</a></div><div class="ttdeci">Long createUser(UserRequest userRequest)</div><div class="ttdoc">Rejestruje użytkownika.</div><div class="ttdef"><b>Definicja</b> <a href="#l00022">UserServiceImpl.java:22</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service_impl_html_aec536bedd34ba7cd73788917b276ebd7"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service_impl.html#aec536bedd34ba7cd73788917b276ebd7">com::example::garden_tracker_backend.service.UserServiceImpl.getCurrentUser</a></div><div class="ttdeci">UserResponse getCurrentUser()</div><div class="ttdef"><b>Definicja</b> <a href="#l00034">UserServiceImpl.java:34</a></div></div>
+<div class="ttc" id="ainterfacecom_1_1example_1_1garden__tracker__backend_1_1repository_1_1_user_repository_html"><div class="ttname"><a href="interfacecom_1_1example_1_1garden__tracker__backend_1_1repository_1_1_user_repository.html">com::example::garden_tracker_backend.repository.UserRepository</a></div><div class="ttdoc">Dostęp do tabeli users.</div><div class="ttdef"><b>Definicja</b> <a href="_user_repository_8java_source.html#l00009">UserRepository.java:9</a></div></div>
+<div class="ttc" id="ainterfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_provider_html"><div class="ttname"><a href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_provider.html">com::example::garden_tracker_backend.service.UserProvider</a></div><div class="ttdoc">Dostęp do zalogowanego użytkownika.</div><div class="ttdef"><b>Definicja</b> <a href="_user_provider_8java_source.html#l00006">UserProvider.java:6</a></div></div>
+<div class="ttc" id="ainterfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service_html"><div class="ttname"><a href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service.html">com::example::garden_tracker_backend.service.UserService</a></div><div class="ttdoc">Logika użytkowników.</div><div class="ttdef"><b>Definicja</b> <a href="_user_service_8java_source.html#l00007">UserService.java:7</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_194442ccfdda5330a9fc879f923cbd7f.html">com</a></li><li class="navelem"><a href="dir_df6e072f71e8e94883ad111ff515fb27.html">example</a></li><li class="navelem"><a href="dir_09f825efa46ae7b0a61c1b829c9bf52e.html">garden_tracker_backend</a></li><li class="navelem"><a href="dir_3f4dad4cb0c145f260b4d817e344b293.html">service</a></li><li class="navelem"><a href="_user_service_impl_8java.html">UserServiceImpl.java</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

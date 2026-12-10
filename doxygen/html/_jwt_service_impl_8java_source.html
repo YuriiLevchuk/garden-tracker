@@ -1,0 +1,190 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Garden Tracker: Plik źródłowy com/example/garden_tracker_backend/security/JwtServiceImpl.java</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Garden Tracker
+   </div>
+   <div id="projectbrief">Dziennik ogrodu - dokumentacja techniczna</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('_jwt_service_impl_8java_source.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">JwtServiceImpl.java</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="_jwt_service_impl_8java.html">Idź do dokumentacji tego pliku.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="keyword">package </span>com.example.garden_tracker_backend.security;</div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="keyword">import</span> com.example.garden_tracker_backend.service.UserProvider;</div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="keyword">import</span> io.jsonwebtoken.JwtException;</div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="keyword">import</span> io.jsonwebtoken.Jwts;</div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="keyword">import</span> io.jsonwebtoken.security.Keys;</div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="keyword">import</span> org.springframework.beans.factory.annotation.Value;</div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="keyword">import</span> org.springframework.stereotype.Service;</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span> </div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="keyword">import</span> javax.crypto.SecretKey;</div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="keyword">import</span> java.nio.charset.StandardCharsets;</div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">import</span> java.time.Duration;</div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keyword">import</span> java.time.Instant;</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="keyword">import</span> java.util.Date;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>@Service</div>
+<div class="foldopen" id="foldopen00023" data-start="{" data-end="};">
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service_impl.html">   23</a></span><span class="keyword">public</span> <span class="keyword">class </span><a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service_impl.html#a20c1fd3769609f38302ce71e55e0edb5">JwtServiceImpl</a> <span class="keyword">implements</span> <a class="code hl_interface" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service.html">JwtService</a> {</div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>    <span class="keyword">private</span> <span class="keyword">final</span> <a class="code hl_interface" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_provider.html">UserProvider</a> userProvider;</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>    <span class="keyword">private</span> <span class="keyword">final</span> SecretKey key;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>    <span class="keyword">private</span> <span class="keyword">final</span> Duration expiration;</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span></div>
+<div class="foldopen" id="foldopen00034" data-start="{" data-end="}">
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service_impl.html#a20c1fd3769609f38302ce71e55e0edb5">   34</a></span>    <span class="keyword">public</span> <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service_impl.html#a20c1fd3769609f38302ce71e55e0edb5">JwtServiceImpl</a>(<a class="code hl_interface" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_provider.html">UserProvider</a> userProvider,</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span>                          @Value(<span class="stringliteral">&quot;${app.jwt.secret}&quot;</span>) String secret,</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span>                          @Value(<span class="stringliteral">&quot;${app.jwt.expiration}&quot;</span>) Duration expiration) {</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span>        this.userProvider = userProvider;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>        this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>        this.expiration = expiration;</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    }</div>
+</div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>    @Override</div>
+<div class="foldopen" id="foldopen00043" data-start="{" data-end="}">
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service_impl.html#aeceb113a08b9b499daab5cd74805ca05">   43</a></span>    <span class="keyword">public</span> String <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service_impl.html#aeceb113a08b9b499daab5cd74805ca05">createToken</a>() {</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>        Instant now = Instant.now();</div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>        <span class="keywordflow">return</span> Jwts.builder()</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>                .subject(userProvider.getCurrentUser().getId().toString())</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span>                .issuedAt(Date.from(now))</div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>                .expiration(Date.from(now.plus(expiration)))</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>                .signWith(key)</div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>                .compact();</div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    }</div>
+</div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span> </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    @Override</div>
+<div class="foldopen" id="foldopen00054" data-start="{" data-end="}">
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service_impl.html#a026bac336519f2c9858fa6901e020b7a">   54</a></span>    <span class="keyword">public</span> Long <a class="code hl_function" href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service_impl.html#a026bac336519f2c9858fa6901e020b7a">getSubject</a>(String token) <span class="keywordflow">throws</span> JwtException, IllegalArgumentException {</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>        String subject = Jwts.parser().verifyWith(key).build()</div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>                .parseSignedClaims(token)</div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>                .getPayload()</div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>                .getSubject();</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>        <span class="keywordflow">return</span> Long.parseLong(subject);</div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>    }</div>
+</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>}</div>
+</div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service_impl_html_a026bac336519f2c9858fa6901e020b7a"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service_impl.html#a026bac336519f2c9858fa6901e020b7a">com::example::garden_tracker_backend.security.JwtServiceImpl.getSubject</a></div><div class="ttdeci">Long getSubject(String token)</div><div class="ttdoc">Weryfikuje token i odczytuje z niego id użytkownika.</div><div class="ttdef"><b>Definicja</b> <a href="#l00054">JwtServiceImpl.java:54</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service_impl_html_a20c1fd3769609f38302ce71e55e0edb5"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service_impl.html#a20c1fd3769609f38302ce71e55e0edb5">com::example::garden_tracker_backend.security.JwtServiceImpl.JwtServiceImpl</a></div><div class="ttdeci">JwtServiceImpl(UserProvider userProvider, @Value(&quot;${app.jwt.secret}&quot;) String secret, @Value(&quot;${app.jwt.expiration}&quot;) Duration expiration)</div><div class="ttdef"><b>Definicja</b> <a href="#l00034">JwtServiceImpl.java:34</a></div></div>
+<div class="ttc" id="aclasscom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service_impl_html_aeceb113a08b9b499daab5cd74805ca05"><div class="ttname"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service_impl.html#aeceb113a08b9b499daab5cd74805ca05">com::example::garden_tracker_backend.security.JwtServiceImpl.createToken</a></div><div class="ttdeci">String createToken()</div><div class="ttdoc">Tworzy token dla zalogowanego użytkownika.</div><div class="ttdef"><b>Definicja</b> <a href="#l00043">JwtServiceImpl.java:43</a></div></div>
+<div class="ttc" id="ainterfacecom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service_html"><div class="ttname"><a href="interfacecom_1_1example_1_1garden__tracker__backend_1_1security_1_1_jwt_service.html">com::example::garden_tracker_backend.security.JwtService</a></div><div class="ttdoc">Tworzenie i weryfikacja tokenów JWT.</div><div class="ttdef"><b>Definicja</b> <a href="_jwt_service_8java_source.html#l00006">JwtService.java:6</a></div></div>
+<div class="ttc" id="ainterfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_provider_html"><div class="ttname"><a href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_provider.html">com::example::garden_tracker_backend.service.UserProvider</a></div><div class="ttdoc">Dostęp do zalogowanego użytkownika.</div><div class="ttdef"><b>Definicja</b> <a href="_user_provider_8java_source.html#l00006">UserProvider.java:6</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="dir_194442ccfdda5330a9fc879f923cbd7f.html">com</a></li><li class="navelem"><a href="dir_df6e072f71e8e94883ad111ff515fb27.html">example</a></li><li class="navelem"><a href="dir_09f825efa46ae7b0a61c1b829c9bf52e.html">garden_tracker_backend</a></li><li class="navelem"><a href="dir_a8b7fab4669561e09c205ddd7fa3f486.html">security</a></li><li class="navelem"><a href="_jwt_service_impl_8java.html">JwtServiceImpl.java</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

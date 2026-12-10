@@ -1,0 +1,399 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Garden Tracker: Garden Tracker – dokumentacja techniczna</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Garden Tracker
+   </div>
+   <div id="projectbrief">Dziennik ogrodu - dokumentacja techniczna</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('index.html','',''); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">Garden Tracker – dokumentacja techniczna </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="textblock"><p><a class="anchor" id="md_technical-documentation"></a></p>
+<p>Garden Tracker (Dziennik ogrodu) to aplikacja internetowa do zarządzania ogrodem i planowania prac ogrodowych. Użytkownik zakłada konto, tworzy ogrody, dodaje do nich rośliny, planuje prace (dla całego ogrodu lub wybranych roślin) i śledzi je w kalendarzu.</p>
+<p>Projekt zespołowy, Politechnika Częstochowska, Wydział Informatyki i Sztucznej Inteligencji, 2026/2027. Zespół: Fabian Telęga (kierownik projektu, backend), Oleksandr Kovalenko (fullstack), Yurii Levchuk (frontend).</p>
+<p>Ta strona opisuje architekturę systemu. Szczegółowy opis klas backendu znajduje się w zakładkach <b>Pakiety</b> i <b>Klasy</b>.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md1"></a>
+1. Architektura</h1>
+<div class="fragment"><div class="line">Przeglądarka ──► Frontend (React, Vite :5173) ──/api──► Backend (Spring Boot :8080) ──► PostgreSQL :5432</div>
+</div><!-- fragment --><ul>
+<li><b>Frontend</b> – aplikacja jednostronicowa (SPA). Komunikuje się z backendem wyłącznie przez REST API w formacie JSON.</li>
+<li><b>Backend</b> – REST API z warstwami: kontroler → serwis → repozytorium → baza. Odpowiada za logikę, walidację i kontrolę dostępu.</li>
+<li><b>Baza danych</b> – PostgreSQL; schemat tworzą migracje Flyway.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+2. Technologie</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Warstwa  </th><th class="markdownTableHeadNone">Technologie  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Backend  </td><td class="markdownTableBodyNone">Java 17, Spring Boot 4.1.1 (Web MVC, Data JPA/Hibernate, Security, Validation), Flyway, JJWT 0.13, Lombok, springdoc-openapi (Swagger), spring-dotenv  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Testy backendu  </td><td class="markdownTableBodyNone">JUnit, Mockito, Spring Boot Test, Testcontainers (PostgreSQL)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Frontend  </td><td class="markdownTableBodyNone">React 19, TypeScript 6, Vite 8, React Router 7, Tailwind CSS 4, shadcn/ui (Base UI), lucide-react, react-day-picker + date-fns (kalendarz)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Infrastruktura  </td><td class="markdownTableBodyNone">Docker, Docker Compose  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+3. Struktura repozytorium</h1>
+<div class="fragment"><div class="line">garden-tracker/</div>
+<div class="line">├── garden-tracker-backend/</div>
+<div class="line">│   ├── Dockerfile, docker-compose.yml, pom.xml</div>
+<div class="line">│   └── src/</div>
+<div class="line">│       ├── main/java/com/example/garden_tracker_backend/</div>
+<div class="line">│       │   ├── controller/   kontrolery REST, obsługa błędów</div>
+<div class="line">│       │   ├── dto/          obiekty żądań i odpowiedzi (rekordy Java)</div>
+<div class="line">│       │   ├── exception/    wyjątki aplikacji</div>
+<div class="line">│       │   ├── model/        encje JPA</div>
+<div class="line">│       │   ├── repository/   repozytoria Spring Data JPA</div>
+<div class="line">│       │   ├── security/     konfiguracja Spring Security, JWT, logowanie</div>
+<div class="line">│       │   └── service/      logika biznesowa (interfejs + implementacja)</div>
+<div class="line">│       ├── main/resources/   application.yml, db/migration (Flyway)</div>
+<div class="line">│       └── test/             testy jednostkowe i integracyjne</div>
+<div class="line">└── garden-tracker-ui/app/</div>
+<div class="line">    ├── vite.config.ts        proxy /api → localhost:8080, alias @ → src</div>
+<div class="line">    └── src/</div>
+<div class="line">        ├── app/App.tsx       routing</div>
+<div class="line">        ├── components/       Navbar, RequireAuth, komponenty UI (shadcn)</div>
+<div class="line">        ├── hooks/data/       operacje na danych: gardens/, plants/, tasks/</div>
+<div class="line">        ├── lib/api/          komunikacja z API</div>
+<div class="line">        └── pages/            strony: landing, auth (logowanie, rejestracja), garden</div>
+<div class="line">            └── garden/components/   CalendarBlock/, PlantsBlock/, TasksBlock/, TaskList, GardenBlock</div>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+4. Model danych</h1>
+<div class="fragment"><div class="line">users 1───* gardens 1───* plants *───1 plant_types</div>
+<div class="line">  │            │            │</div>
+<div class="line">  │            │            *</div>
+<div class="line">  │            │     gardening_tasks_plants</div>
+<div class="line">  │            │            *</div>
+<div class="line">  │            │            │</div>
+<div class="line">  └──────* gardening_tasks *┘</div>
+<div class="line">                   │ *</div>
+<div class="line">                   1</div>
+<div class="line">          gardening_task_types *───1 categories</div>
+</div><!-- fragment --><table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Tabela  </th><th class="markdownTableHeadNone">Kolumny  </th><th class="markdownTableHeadNone">Opis  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">users</span>  </td><td class="markdownTableBodyNone"><span class="tt">id</span>, <span class="tt">email</span> (unikalny), <span class="tt">password</span> (hash BCrypt)  </td><td class="markdownTableBodyNone">konta użytkowników  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">gardens</span>  </td><td class="markdownTableBodyNone"><span class="tt">id</span>, <span class="tt">name</span>, <span class="tt">user_id</span>  </td><td class="markdownTableBodyNone">ogrody; nazwa unikalna w obrębie użytkownika (sprawdzane w serwisie); usunięcie ogrodu usuwa kaskadowo jego rośliny i prace  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">plant_types</span>  </td><td class="markdownTableBodyNone"><span class="tt">id</span>, <span class="tt">name</span>  </td><td class="markdownTableBodyNone">słownik gatunków (50 pozycji)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">plants</span>  </td><td class="markdownTableBodyNone"><span class="tt">id</span>, <span class="tt">quantity</span>, <span class="tt">description</span>, <span class="tt">garden_id</span>, <span class="tt">plant_type_id</span>  </td><td class="markdownTableBodyNone">rośliny w ogrodzie  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">categories</span>  </td><td class="markdownTableBodyNone"><span class="tt">id</span>, <span class="tt">name</span>  </td><td class="markdownTableBodyNone">kategorie prac (15 pozycji)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">gardening_task_types</span>  </td><td class="markdownTableBodyNone"><span class="tt">id</span>, <span class="tt">name</span>, <span class="tt">interacts_with_plants</span>, <span class="tt">category_id</span>  </td><td class="markdownTableBodyNone">słownik typów prac (75 pozycji)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">gardening_tasks</span>  </td><td class="markdownTableBodyNone"><span class="tt">id</span> (UUID), <span class="tt">realization_time</span>, <span class="tt">user_id</span>, <span class="tt">garden_id</span>, <span class="tt">gardening_task_type_id</span>  </td><td class="markdownTableBodyNone">prace ogrodowe z terminem wykonania  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">gardening_tasks_plants</span>  </td><td class="markdownTableBodyNone"><span class="tt">gardening_task_id</span>, <span class="tt">plant_id</span>  </td><td class="markdownTableBodyNone">rośliny, których dotyczy praca; usuwane kaskadowo razem z pracą lub rośliną  </td></tr>
+</table>
+<p>Migracje: <span class="tt">src/main/resources/db/migration/V1__...</span> – <span class="tt">V10__...</span>. Zmiany schematu wprowadzamy wyłącznie nowymi plikami migracji.</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+5. REST API</h1>
+<p>Pełna, aktualna specyfikacja: Swagger – <span class="tt"><a href="http://localhost:8080/swagger-ui.html">http://localhost:8080/swagger-ui.html</a></span> (JSON: <span class="tt">/v3/api-docs</span>).</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Metoda  </th><th class="markdownTableHeadNone">Ścieżka  </th><th class="markdownTableHeadNone">Autoryzacja  </th><th class="markdownTableHeadNone">Opis  </th><th class="markdownTableHeadNone">Odpowiedź  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">POST  </td><td class="markdownTableBodyNone"><span class="tt">/api/users</span>  </td><td class="markdownTableBodyNone">brak  </td><td class="markdownTableBodyNone">rejestracja <span class="tt">{email, password}</span>  </td><td class="markdownTableBodyNone"><span class="tt">201</span>, id użytkownika  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">POST  </td><td class="markdownTableBodyNone"><span class="tt">/api/auth/login</span>  </td><td class="markdownTableBodyNone">Basic (e-mail:hasło)  </td><td class="markdownTableBodyNone">logowanie  </td><td class="markdownTableBodyNone"><span class="tt">{token}</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">GET  </td><td class="markdownTableBodyNone"><span class="tt">/api/users</span>  </td><td class="markdownTableBodyNone">JWT  </td><td class="markdownTableBodyNone">zalogowany użytkownik  </td><td class="markdownTableBodyNone"><span class="tt">{id, email}</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">POST  </td><td class="markdownTableBodyNone"><span class="tt">/api/gardens</span>  </td><td class="markdownTableBodyNone">JWT  </td><td class="markdownTableBodyNone">nowy ogród <span class="tt">{name}</span>  </td><td class="markdownTableBodyNone"><span class="tt">201</span>, id ogrodu  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">GET  </td><td class="markdownTableBodyNone"><span class="tt">/api/gardens</span>  </td><td class="markdownTableBodyNone">JWT  </td><td class="markdownTableBodyNone">ogrody użytkownika  </td><td class="markdownTableBodyNone"><span class="tt">[{id, name}]</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">GET  </td><td class="markdownTableBodyNone"><span class="tt">/api/gardens/{id}</span>  </td><td class="markdownTableBodyNone">JWT, właściciel  </td><td class="markdownTableBodyNone">jeden ogród  </td><td class="markdownTableBodyNone"><span class="tt">{id, name}</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">DELETE  </td><td class="markdownTableBodyNone"><span class="tt">/api/gardens/{id}</span>  </td><td class="markdownTableBodyNone">JWT, właściciel  </td><td class="markdownTableBodyNone">usunięcie ogrodu wraz z roślinami i pracami  </td><td class="markdownTableBodyNone"><span class="tt">204</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">POST  </td><td class="markdownTableBodyNone"><span class="tt">/api/plants</span>  </td><td class="markdownTableBodyNone">JWT, właściciel ogrodu  </td><td class="markdownTableBodyNone">nowa roślina <span class="tt">{gardenId, plantTypeId, quantity, description?}</span>  </td><td class="markdownTableBodyNone"><span class="tt">201</span>, id rośliny  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">GET  </td><td class="markdownTableBodyNone"><span class="tt">/api/plants?garden_id=</span>  </td><td class="markdownTableBodyNone">JWT, właściciel ogrodu  </td><td class="markdownTableBodyNone">rośliny w ogrodzie  </td><td class="markdownTableBodyNone"><span class="tt">[{id, quantity, description, plantType}]</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DELETE  </td><td class="markdownTableBodyNone"><span class="tt">/api/plants/{id}</span>  </td><td class="markdownTableBodyNone">JWT, właściciel  </td><td class="markdownTableBodyNone">usunięcie rośliny  </td><td class="markdownTableBodyNone"><span class="tt">204</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">GET  </td><td class="markdownTableBodyNone"><span class="tt">/api/plant-types</span>  </td><td class="markdownTableBodyNone">JWT  </td><td class="markdownTableBodyNone">słownik gatunków  </td><td class="markdownTableBodyNone"><span class="tt">[{id, name}]</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">POST  </td><td class="markdownTableBodyNone"><span class="tt">/api/gardening-tasks</span>  </td><td class="markdownTableBodyNone">JWT, właściciel ogrodu  </td><td class="markdownTableBodyNone">nowa praca <span class="tt">{realizationTime, gardenId, gardeningTaskTypeId, plantIds}</span>  </td><td class="markdownTableBodyNone"><span class="tt">201</span>, UUID pracy  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">GET  </td><td class="markdownTableBodyNone"><span class="tt">/api/gardening-tasks?garden_id=</span>  </td><td class="markdownTableBodyNone">JWT, właściciel ogrodu  </td><td class="markdownTableBodyNone">prace w ogrodzie  </td><td class="markdownTableBodyNone"><span class="tt">[{id, realizationTime, gardeningTaskType, category, plants}]</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">DELETE  </td><td class="markdownTableBodyNone"><span class="tt">/api/gardening-tasks/{id}</span>  </td><td class="markdownTableBodyNone">JWT, właściciel  </td><td class="markdownTableBodyNone">usunięcie pracy  </td><td class="markdownTableBodyNone"><span class="tt">204</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">GET  </td><td class="markdownTableBodyNone"><span class="tt">/api/gardening-task-types</span>  </td><td class="markdownTableBodyNone">JWT  </td><td class="markdownTableBodyNone">słownik typów prac  </td><td class="markdownTableBodyNone"><span class="tt">[{id, name, interactsWithPlants, category}]</span>  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+Walidacja (najważniejsze reguły)</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Pole  </th><th class="markdownTableHeadNone">Reguła  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">email</span>  </td><td class="markdownTableBodyNone">wymagany, poprawny adres e-mail, unikalny  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">password</span>  </td><td class="markdownTableBodyNone">co najmniej 8 znaków  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">name</span> (ogród)  </td><td class="markdownTableBodyNone">niepusty, maks. 20 znaków, unikalny dla użytkownika  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">quantity</span> (roślina)  </td><td class="markdownTableBodyNone">wymagane, co najmniej 1  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">realizationTime</span> (praca)  </td><td class="markdownTableBodyNone">data i czas ISO-8601 w UTC, np. <span class="tt">2026-12-10T09:00:00Z</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">plantIds</span> (praca)  </td><td class="markdownTableBodyNone">wymagane; puste dla typów z <span class="tt">interactsWithPlants = false</span>, niepuste dla <span class="tt">true</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">identyfikatory w ścieżce i parametrach  </td><td class="markdownTableBodyNone">liczby ≥ 0 (UUID dla prac)  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+Błędy</h2>
+<p>Wszystkie błędy aplikacji i walidacji zwracają <span class="tt">400</span> z treścią:</p>
+<div class="fragment"><div class="line">{ &quot;message&quot;: &quot;Garden with name Backyard already exists&quot; }</div>
+</div><!-- fragment --><p>Pozostałe kody: <span class="tt">401</span> – brak lub nieprawidłowy token / złe dane logowania, <span class="tt">403</span> – ogród/roślina/praca nie istnieje lub należy do innego użytkownika, albo zapytanie przyszło z niedozwolonego adresu (CORS).</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+6. Bezpieczeństwo</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+Logowanie i tokeny JWT</h2>
+<ol type="1">
+<li>Rejestracja: <span class="tt">POST /api/users</span>. Hasło jest zapisywane jako hash <b>BCrypt</b>.</li>
+<li>Logowanie: <span class="tt">POST /api/auth/login</span> z nagłówkiem <span class="tt">Authorization: Basic base64(email:hasło)</span>. Spring Security sprawdza dane (<span class="tt">UserDetailsServiceImpl</span>), a <span class="tt">AuthController</span> zwraca token JWT.</li>
+<li>Token (<span class="tt">JwtServiceImpl</span>): podpisany kluczem HMAC z <span class="tt">JWT_SECRET</span>, w polu <span class="tt">sub</span> zawiera id użytkownika, ważny przez <span class="tt">JWT_EXPIRATION</span>.</li>
+<li>Kolejne zapytania: nagłówek <span class="tt">Authorization: Bearer &lt;token&gt;</span>. <span class="tt">JwtAuthenticationFilter</span> weryfikuje podpis i ważność, wczytuje użytkownika (<span class="tt">AppUserDetailsService</span>) i ustawia go w kontekście Spring Security. Nieprawidłowy token → <span class="tt">401</span>.</li>
+</ol>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+Konfiguracja (<span class="tt">SecurityConfig</span>)</h2>
+<ul>
+<li>dwa łańcuchy filtrów: <span class="tt">/api/auth/login</span> (Basic) i pozostałe ścieżki (JWT),</li>
+<li>bez sesji (<span class="tt">STATELESS</span>), CSRF wyłączony (API bez ciasteczek),</li>
+<li>bez logowania dostępne: <span class="tt">POST /api/users</span>, Swagger,</li>
+<li>CORS: <span class="tt"><a href="http://localhost:3000">http://localhost:3000</a></span>, <span class="tt"><a href="http://localhost:5173">http://localhost:5173</a></span>.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+Kontrola dostępu do danych</h2>
+<ul>
+<li>listy ogrodów są filtrowane po zalogowanym użytkowniku,</li>
+<li>operacje na konkretnym ogrodzie, roślinie lub pracy są chronione adnotacją <span class="tt">@PreAuthorize</span>, która wywołuje metody <span class="tt">isOwnedByCurrentUser(...)</span> w serwisach (<span class="tt">GardenServiceImpl</span>, <span class="tt">PlantServiceImpl</span>, <span class="tt">GardeningTaskServiceImpl</span>),</li>
+<li>bieżącego użytkownika dostarcza <span class="tt">SecurityContextUserProvider</span> (interfejs <span class="tt">UserProvider</span>).</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+7. Backend – główne klasy</h1>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Pakiet  </th><th class="markdownTableHeadNone">Klasy  </th><th class="markdownTableHeadNone">Odpowiedzialność  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">controller</span>  </td><td class="markdownTableBodyNone"><span class="tt">UserController</span>, <span class="tt">GardenController</span>, <span class="tt">PlantController</span>, <span class="tt">PlantTypeController</span>, <span class="tt">GardeningTaskController</span>, <span class="tt">GardeningTaskTypeController</span>  </td><td class="markdownTableBodyNone">przyjmowanie żądań HTTP, walidacja (<span class="tt">@Valid</span>), autoryzacja (<span class="tt">@PreAuthorize</span>)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">controller</span>  </td><td class="markdownTableBodyNone"><span class="tt">ApplicationExceptionHandler</span>  </td><td class="markdownTableBodyNone">zamiana wyjątków na odpowiedzi <span class="tt">400 {message}</span>  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">service</span>  </td><td class="markdownTableBodyNone"><span class="tt">*Service</span> + <span class="tt">*ServiceImpl</span>  </td><td class="markdownTableBodyNone">logika: tworzenie, pobieranie i usuwanie ogrodów, roślin i prac, sprawdzanie właściciela, mapowanie encji na DTO  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">repository</span>  </td><td class="markdownTableBodyNone"><span class="tt">*Repository</span>  </td><td class="markdownTableBodyNone">dostęp do bazy (Spring Data JPA)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">model</span>  </td><td class="markdownTableBodyNone"><span class="tt">User</span>, <span class="tt">Garden</span>, <span class="tt">Plant</span>, <span class="tt">PlantType</span>, <span class="tt">GardeningTask</span>, <span class="tt">GardeningTaskType</span>, <span class="tt">Category</span>  </td><td class="markdownTableBodyNone">encje JPA  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">dto</span>  </td><td class="markdownTableBodyNone"><span class="tt">*Request</span>, <span class="tt">*Response</span>  </td><td class="markdownTableBodyNone">kontrakt API  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">exception</span>  </td><td class="markdownTableBodyNone"><span class="tt">ApplicationException</span> i pochodne  </td><td class="markdownTableBodyNone">błędy biznesowe, np. <span class="tt">GardenAlreadyExistsException</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">security</span>  </td><td class="markdownTableBodyNone"><span class="tt">SecurityConfig</span>, <span class="tt">JwtService(Impl)</span>, <span class="tt">JwtAuthenticationFilter</span>, <span class="tt">AuthController</span>, <span class="tt">UserDetailsServiceImpl</span>, <span class="tt">AppUserDetailsService</span>, <span class="tt">SecurityContextUserProvider</span>  </td><td class="markdownTableBodyNone">uwierzytelnianie i autoryzacja  </td></tr>
+</table>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+8. Frontend</h1>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+Routing (<span class="tt">app/App.tsx</span>)</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Ścieżka  </th><th class="markdownTableHeadNone">Strona  </th><th class="markdownTableHeadNone">Dostęp  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/</span>  </td><td class="markdownTableBodyNone"><span class="tt">LandingPage</span>  </td><td class="markdownTableBodyNone">publiczny  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/register</span>  </td><td class="markdownTableBodyNone"><span class="tt">RegisterPage</span>  </td><td class="markdownTableBodyNone">publiczny  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">/login</span>  </td><td class="markdownTableBodyNone"><span class="tt">LoginPage</span>  </td><td class="markdownTableBodyNone">publiczny  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">/garden</span>  </td><td class="markdownTableBodyNone"><span class="tt">GardenPage</span>  </td><td class="markdownTableBodyNone">tylko zalogowani (<span class="tt">RequireAuth</span>)  </td></tr>
+</table>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+Warstwa API (<span class="tt">lib/api</span>)</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Plik  </th><th class="markdownTableHeadNone">Odpowiedzialność  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">shared/client.ts</span>  </td><td class="markdownTableBodyNone">funkcja <span class="tt">request()</span> – wywołanie <span class="tt">fetch</span>, serializacja JSON, zamiana błędów HTTP na <span class="tt">ApiError</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">shared/error.ts</span>  </td><td class="markdownTableBodyNone">klasa <span class="tt">ApiError</span> z rodzajem błędu (<span class="tt">network</span>, <span class="tt">unauthenticated</span>, <span class="tt">forbidden</span>, <span class="tt">validation</span>, <span class="tt">server</span> …)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">shared/helpers.ts</span>  </td><td class="markdownTableBodyNone"><span class="tt">toBase64()</span> – kodowanie danych logowania (UTF-8)  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">auth-api.ts</span>  </td><td class="markdownTableBodyNone"><span class="tt">login</span>, <span class="tt">register</span>, <span class="tt">getCurrentUser</span>, <span class="tt">logout</span>; <span class="tt">apiFetch()</span> dołącza token do zapytań; przy <span class="tt">401</span> usuwa token i wysyła zdarzenie wygaśnięcia sesji  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">shared/types.ts</span>  </td><td class="markdownTableBodyNone">typ <span class="tt">User</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">garden-api.ts</span>  </td><td class="markdownTableBodyNone">typy danych i funkcje dla wszystkich endpointów: ogrody (<span class="tt">getGardens</span>, <span class="tt">createGarden</span>, <span class="tt">deleteGarden</span>), rośliny (<span class="tt">getPlants</span>, <span class="tt">createPlant</span>, <span class="tt">deletePlant</span>, <span class="tt">getPlantTypes</span>), prace (<span class="tt">getGardeningTasks</span>, <span class="tt">createGardeningTask</span>, <span class="tt">deleteGardeningTask</span>, <span class="tt">getGardeningTaskTypes</span>)  </td></tr>
+</table>
+<p>Token JWT jest przechowywany w <span class="tt">localStorage</span> pod kluczem <span class="tt">garden-tracker-token</span>.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+Hooki danych (<span class="tt">hooks/data</span>)</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Folder  </th><th class="markdownTableHeadNone">Hooki  </th><th class="markdownTableHeadNone">Opis  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">gardens/</span>  </td><td class="markdownTableBodyNone"><span class="tt">useGardens</span>, <span class="tt">useDeleteGarden</span>  </td><td class="markdownTableBodyNone">lista ogrodów, usuwanie ogrodu  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">plants/</span>  </td><td class="markdownTableBodyNone"><span class="tt">usePlants(gardenId)</span>, <span class="tt">usePlantTypes(enabled)</span>, <span class="tt">useCreatePlant</span>, <span class="tt">useDeletePlant</span>  </td><td class="markdownTableBodyNone">rośliny ogrodu, słownik gatunków, dodawanie i usuwanie  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">tasks/</span>  </td><td class="markdownTableBodyNone"><span class="tt">useGardeningTasks(gardenId)</span>, <span class="tt">useGardeningTaskTypes(enabled)</span>, <span class="tt">useCreateGardeningTask</span>, <span class="tt">useDeleteGardeningTask</span>  </td><td class="markdownTableBodyNone">prace ogrodu, słownik typów prac, dodawanie i usuwanie  </td></tr>
+</table>
+<p>Hooki pobierające dane przechowują stan ładowania i błędu oraz udostępniają <span class="tt">reload()</span>. Hooki zmieniające dane zwracają funkcję wykonującą operację i flagę <span class="tt">pending</span> (blokada przycisków w trakcie zapytania).</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+Komponenty</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Komponent  </th><th class="markdownTableHeadNone">Opis  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">RequireAuth</span>  </td><td class="markdownTableBodyNone">sprawdza zalogowanie (<span class="tt">GET /api/users</span>), przekazuje użytkownika do stron (<span class="tt">useOutletContext</span>), przekierowuje na <span class="tt">/login</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">Navbar</span>  </td><td class="markdownTableBodyNone">górny pasek  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">GardenPage</span>  </td><td class="markdownTableBodyNone">panel boczny z ogrodami (dodawanie, wybór, usuwanie z potwierdzeniem) i trzy bloki: kalendarz, prace, rośliny; wybrany ogród w parametrze <span class="tt">?garden=</span>  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">GardenBlock</span>  </td><td class="markdownTableBodyNone">wspólna ramka bloku (karta z nagłówkiem i przyciskiem akcji)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">GardenCalendar</span>  </td><td class="markdownTableBodyNone">kalendarz ogrodu; dni z zaległymi i nadchodzącymi pracami, lista prac dnia w podpowiedzi  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">TaskList</span>  </td><td class="markdownTableBodyNone">lista prac posortowana po dacie (stan Overdue/Upcoming, kategoria, rośliny), usuwanie z potwierdzeniem  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">AddGardenDialog</span>  </td><td class="markdownTableBodyNone">formularz dodawania ogrodu  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">AddPlantButton</span>, <span class="tt">AddPlantForm</span>  </td><td class="markdownTableBodyNone">formularz dodawania rośliny (gatunek, ilość, opis)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">AddTaskDialog</span>, <span class="tt">AddTaskForm</span>  </td><td class="markdownTableBodyNone">formularz dodawania pracy; wybór roślin tylko dla typów z <span class="tt">interactsWithPlants</span>; może działać dla jednej, z góry wybranej rośliny  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">PlantsBlock/PlantItem</span>, <span class="tt">PlantIcon</span>  </td><td class="markdownTableBodyNone">kafelek rośliny z ikoną zależną od gatunku i stanem prac (kolorowa kropka)  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">PlantDetailsDialog</span>  </td><td class="markdownTableBodyNone">szczegóły rośliny: prace, kalendarz z filtrowaniem po dniu, usuwanie rośliny i prac  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">Toaster</span> / <span class="tt">message</span>  </td><td class="markdownTableBodyNone">komunikaty w rogu ekranu po operacjach (np. „Garden deleted”)  </td></tr>
+</table>
+</div></div><!-- PageDoc -->
+<a href="doxygen_crawl.html"></a>
+</div><!-- contents -->
+</div><!-- doc-content -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+var classcom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_gardening_task_type_controller =
+[
+    [ "getAllGardeningTaskTypes", "classcom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_gardening_task_type_controller.html#a18eebb2ce0f68d874d409303eaaba566", null ]
+];

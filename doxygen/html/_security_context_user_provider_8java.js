@@ -1,0 +1,4 @@
+var _security_context_user_provider_8java =
+[
+    [ "com.example.garden_tracker_backend.security.SecurityContextUserProvider", "classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_context_user_provider.html", "classcom_1_1example_1_1garden__tracker__backend_1_1security_1_1_security_context_user_provider" ]
+];

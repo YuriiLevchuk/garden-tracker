@@ -1,0 +1,4 @@
+var classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_email_already_exists_exception =
+[
+    [ "EmailAlreadyExistsException", "classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_email_already_exists_exception.html#a346580b8d533d88348ff4cfa1c794718", null ]
+];

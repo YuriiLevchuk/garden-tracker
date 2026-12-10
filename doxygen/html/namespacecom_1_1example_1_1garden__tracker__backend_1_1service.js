@@ -1,0 +1,16 @@
+var namespacecom_1_1example_1_1garden__tracker__backend_1_1service =
+[
+    [ "GardeningTaskService", "interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_gardening_task_service.html", "interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_gardening_task_service" ],
+    [ "GardeningTaskServiceImpl", "classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_gardening_task_service_impl.html", "classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_gardening_task_service_impl" ],
+    [ "GardeningTaskTypeService", "interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_gardening_task_type_service.html", "interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_gardening_task_type_service" ],
+    [ "GardeningTaskTypeServiceImpl", "classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_gardening_task_type_service_impl.html", "classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_gardening_task_type_service_impl" ],
+    [ "GardenService", "interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service.html", "interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service" ],
+    [ "GardenServiceImpl", "classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html", "classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl" ],
+    [ "PlantService", "interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_plant_service.html", "interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_plant_service" ],
+    [ "PlantServiceImpl", "classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_plant_service_impl.html", "classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_plant_service_impl" ],
+    [ "PlantTypeService", "interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_plant_type_service.html", "interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_plant_type_service" ],
+    [ "PlantTypeServiceImpl", "classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_plant_type_service_impl.html", "classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_plant_type_service_impl" ],
+    [ "UserProvider", "interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_provider.html", "interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_provider" ],
+    [ "UserService", "interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service.html", "interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service" ],
+    [ "UserServiceImpl", "classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service_impl.html", "classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_user_service_impl" ]
+];

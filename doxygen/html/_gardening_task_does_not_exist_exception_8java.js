@@ -1,0 +1,4 @@
+var _gardening_task_does_not_exist_exception_8java =
+[
+    [ "com.example.garden_tracker_backend.exception.GardeningTaskDoesNotExistException", "classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_gardening_task_does_not_exist_exception.html", "classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_gardening_task_does_not_exist_exception" ]
+];

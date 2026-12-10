@@ -1,0 +1,362 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pl">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Garden Tracker: Dokumentacja klasy com.example.garden_tracker_backend.service.GardenServiceImpl</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Garden Tracker
+   </div>
+   <div id="projectbrief">Dziennik ogrodu - dokumentacja techniczna</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Wygenerowano za pomocą Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": true,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="Szukaj" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html','','classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl-members'); });
+</script>
+<div id="container">
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Wczytywanie...</div>
+<div class="SRStatus" id="Searching">Szukanie...</div>
+<div class="SRStatus" id="NoMatches">Brak dopasowań</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">Dokumentacja klasy com.example.garden_tracker_backend.service.GardenServiceImpl</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Implementacja <code><a class="el" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service.html">GardenService</a></code>.  
+ <a href="#details">Więcej...</a></p>
+<div class="dynheader">
+Diagram dziedziczenia dla com.example.garden_tracker_backend.service.GardenServiceImpl</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.png" usemap="#com_2Eexample_2Egarden_5Ftracker_5Fbackend_2Eservice_2EGardenServiceImpl_map" alt=""/>
+  <map id="com_2Eexample_2Egarden_5Ftracker_5Fbackend_2Eservice_2EGardenServiceImpl_map" name="com_2Eexample_2Egarden_5Ftracker_5Fbackend_2Eservice_2EGardenServiceImpl_map">
+<area href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service.html" title="Logika ogrodów." alt="com.example.garden_tracker_backend.service.GardenService" shape="rect" coords="0,0,389,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Metody publiczne</h2></td></tr>
+<tr class="memitem:a74472a3b99e5c2961c910e952fc841c5" id="r_a74472a3b99e5c2961c910e952fc841c5"><td class="memItemLeft">Long&#160;</td><td class="memItemRight"><a class="el" href="#a74472a3b99e5c2961c910e952fc841c5">createGarden</a> (GardenRequest gardenRequest)</td></tr>
+<tr class="memdesc:a74472a3b99e5c2961c910e952fc841c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tworzy ogród zalogowanego użytkownika.  <br /></td></tr>
+<tr class="memitem:a2813718d5040123688fd8fc6ab9849ce" id="r_a2813718d5040123688fd8fc6ab9849ce"><td class="memItemLeft">List&lt; GardenResponse &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a2813718d5040123688fd8fc6ab9849ce">getAllGardens</a> ()</td></tr>
+<tr class="memitem:aa8b11a0daf0094221d90fd15fcfe698c" id="r_aa8b11a0daf0094221d90fd15fcfe698c"><td class="memItemLeft"><a class="el" href="classcom_1_1example_1_1garden__tracker__backend_1_1model_1_1_garden.html">Garden</a>&#160;</td><td class="memItemRight"><a class="el" href="#aa8b11a0daf0094221d90fd15fcfe698c">getGardenEntity</a> (Long id)</td></tr>
+<tr class="memdesc:aa8b11a0daf0094221d90fd15fcfe698c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pobiera encję ogrodu (do użytku w innych serwisach).  <br /></td></tr>
+<tr class="memitem:a053bde83df17755f94c9b92fee53771e" id="r_a053bde83df17755f94c9b92fee53771e"><td class="memItemLeft">boolean&#160;</td><td class="memItemRight"><a class="el" href="#a053bde83df17755f94c9b92fee53771e">isOwnedByCurrentUser</a> (Long gardenId)</td></tr>
+<tr class="memdesc:a053bde83df17755f94c9b92fee53771e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sprawdza, czy ogród należy do zalogowanego użytkownika.  <br /></td></tr>
+<tr class="memitem:a41c167b4418941665380c9275d4bd70d" id="r_a41c167b4418941665380c9275d4bd70d"><td class="memItemLeft">GardenResponse&#160;</td><td class="memItemRight"><a class="el" href="#a41c167b4418941665380c9275d4bd70d">getGarden</a> (Long id)</td></tr>
+<tr class="memitem:ab8e6c470d50502c11c3a722a1670ab11" id="r_ab8e6c470d50502c11c3a722a1670ab11"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab8e6c470d50502c11c3a722a1670ab11">deleteGarden</a> (Long id)</td></tr>
+<tr class="memdesc:ab8e6c470d50502c11c3a722a1670ab11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Usuwa ogród wraz z jego roślinami i pracami.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Opis szczegółowy</h2>
+<div class="textblock"><p>Implementacja <code><a class="el" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service.html">GardenService</a></code>. </p>
+
+<p class="definition">Definicja w linii <a class="el" href="_garden_service_impl_8java_source.html#l00017">17</a> pliku <a class="el" href="_garden_service_impl_8java_source.html">GardenServiceImpl.java</a>.</p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Dokumentacja funkcji składowych</h2>
+<a id="a74472a3b99e5c2961c910e952fc841c5" name="a74472a3b99e5c2961c910e952fc841c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74472a3b99e5c2961c910e952fc841c5">&#9670;&#160;</a></span>createGarden()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Long com.example.garden_tracker_backend.service.GardenServiceImpl.createGarden </td>
+          <td>(</td>
+          <td class="paramtype">GardenRequest</td>          <td class="paramname"><span class="paramname"><em>gardenRequest</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tworzy ogród zalogowanego użytkownika. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">gardenRequest</td><td>nazwa ogrodu </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Zwraca</dt><dd>id utworzonego ogrodu </dd></dl>
+<dl class="exception"><dt>Wyjątki</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_garden_already_exists_exception.html" title="Użytkownik ma już ogród o podanej nazwie.">GardenAlreadyExistsException</a></td><td>gdy użytkownik ma już ogród o tej nazwie </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementuje <a class="el" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service.html#add4ff4cb63377ae2e85dc2cb1451e5ad">com.example.garden_tracker_backend.service.GardenService</a>.</p>
+
+<p class="definition">Definicja w linii <a class="el" href="_garden_service_impl_8java_source.html#l00023">23</a> pliku <a class="el" href="_garden_service_impl_8java_source.html">GardenServiceImpl.java</a>.</p>
+
+</div>
+</div>
+<a id="ab8e6c470d50502c11c3a722a1670ab11" name="ab8e6c470d50502c11c3a722a1670ab11"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8e6c470d50502c11c3a722a1670ab11">&#9670;&#160;</a></span>deleteGarden()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void com.example.garden_tracker_backend.service.GardenServiceImpl.deleteGarden </td>
+          <td>(</td>
+          <td class="paramtype">Long</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Usuwa ogród wraz z jego roślinami i pracami. </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>id ogrodu </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Wyjątki</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_garden_does_not_exist_exception.html" title="Ogród o podanym id nie istnieje.">GardenDoesNotExistException</a></td><td>gdy ogród nie istnieje </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementuje <a class="el" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service.html#a3075d90439a5e82369005886399bd2a7">com.example.garden_tracker_backend.service.GardenService</a>.</p>
+
+<p class="definition">Definicja w linii <a class="el" href="_garden_service_impl_8java_source.html#l00061">61</a> pliku <a class="el" href="_garden_service_impl_8java_source.html">GardenServiceImpl.java</a>.</p>
+
+</div>
+</div>
+<a id="a2813718d5040123688fd8fc6ab9849ce" name="a2813718d5040123688fd8fc6ab9849ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2813718d5040123688fd8fc6ab9849ce">&#9670;&#160;</a></span>getAllGardens()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; GardenResponse &gt; com.example.garden_tracker_backend.service.GardenServiceImpl.getAllGardens </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Zwraca</dt><dd>ogrody zalogowanego użytkownika </dd></dl>
+
+<p>Implementuje <a class="el" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service.html#a4c2129933635d308218a75fe093f0c9c">com.example.garden_tracker_backend.service.GardenService</a>.</p>
+
+<p class="definition">Definicja w linii <a class="el" href="_garden_service_impl_8java_source.html#l00036">36</a> pliku <a class="el" href="_garden_service_impl_8java_source.html">GardenServiceImpl.java</a>.</p>
+
+</div>
+</div>
+<a id="a41c167b4418941665380c9275d4bd70d" name="a41c167b4418941665380c9275d4bd70d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41c167b4418941665380c9275d4bd70d">&#9670;&#160;</a></span>getGarden()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">GardenResponse com.example.garden_tracker_backend.service.GardenServiceImpl.getGarden </td>
+          <td>(</td>
+          <td class="paramtype">Long</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>id ogrodu </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Zwraca</dt><dd>dane ogrodu </dd></dl>
+<dl class="exception"><dt>Wyjątki</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_garden_does_not_exist_exception.html" title="Ogród o podanym id nie istnieje.">GardenDoesNotExistException</a></td><td>gdy ogród nie istnieje </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementuje <a class="el" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service.html#adb0c8447036c2374dd1b103bfd1cacb8">com.example.garden_tracker_backend.service.GardenService</a>.</p>
+
+<p class="definition">Definicja w linii <a class="el" href="_garden_service_impl_8java_source.html#l00054">54</a> pliku <a class="el" href="_garden_service_impl_8java_source.html">GardenServiceImpl.java</a>.</p>
+
+</div>
+</div>
+<a id="aa8b11a0daf0094221d90fd15fcfe698c" name="aa8b11a0daf0094221d90fd15fcfe698c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa8b11a0daf0094221d90fd15fcfe698c">&#9670;&#160;</a></span>getGardenEntity()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classcom_1_1example_1_1garden__tracker__backend_1_1model_1_1_garden.html">Garden</a> com.example.garden_tracker_backend.service.GardenServiceImpl.getGardenEntity </td>
+          <td>(</td>
+          <td class="paramtype">Long</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Pobiera encję ogrodu (do użytku w innych serwisach). </p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">id</td><td>id ogrodu </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Zwraca</dt><dd>encja ogrodu </dd></dl>
+<dl class="exception"><dt>Wyjątki</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_garden_does_not_exist_exception.html" title="Ogród o podanym id nie istnieje.">GardenDoesNotExistException</a></td><td>gdy ogród nie istnieje </td></tr>
+  </table>
+  </dd>
+</dl>
+
+<p>Implementuje <a class="el" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service.html#a0f5f82c3c0e40aa618c538fe559aa214">com.example.garden_tracker_backend.service.GardenService</a>.</p>
+
+<p class="definition">Definicja w linii <a class="el" href="_garden_service_impl_8java_source.html#l00043">43</a> pliku <a class="el" href="_garden_service_impl_8java_source.html">GardenServiceImpl.java</a>.</p>
+
+</div>
+</div>
+<a id="a053bde83df17755f94c9b92fee53771e" name="a053bde83df17755f94c9b92fee53771e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a053bde83df17755f94c9b92fee53771e">&#9670;&#160;</a></span>isOwnedByCurrentUser()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">boolean com.example.garden_tracker_backend.service.GardenServiceImpl.isOwnedByCurrentUser </td>
+          <td>(</td>
+          <td class="paramtype">Long</td>          <td class="paramname"><span class="paramname"><em>gardenId</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sprawdza, czy ogród należy do zalogowanego użytkownika. </p>
+<p>Używane w adnotacjach PreAuthorize.</p>
+<dl class="params"><dt>Parametry</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">gardenId</td><td>id ogrodu </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Zwraca</dt><dd>true, gdy ogród istnieje i należy do zalogowanego użytkownika </dd></dl>
+
+<p>Implementuje <a class="el" href="interfacecom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service.html#a21f6a28355a51ddd8cb0fa6f8dc2ab31">com.example.garden_tracker_backend.service.GardenService</a>.</p>
+
+<p class="definition">Definicja w linii <a class="el" href="_garden_service_impl_8java_source.html#l00049">49</a> pliku <a class="el" href="_garden_service_impl_8java_source.html">GardenServiceImpl.java</a>.</p>
+
+</div>
+</div>
+<hr/>Dokumentacja dla tej klasy została wygenerowana z pliku:<ul>
+<li>com/example/garden_tracker_backend/service/<a class="el" href="_garden_service_impl_8java_source.html">GardenServiceImpl.java</a></li>
+</ul>
+</div><!-- contents -->
+</div><!-- doc-content -->
+<div id="page-nav" class="page-nav-panel">
+<div id="page-nav-resize-handle"></div>
+<div id="page-nav-tree">
+<div id="page-nav-contents">
+</div><!-- page-nav-contents -->
+</div><!-- page-nav-tree -->
+</div><!-- page-nav -->
+</div><!-- container -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a href="namespacecom.html">com</a></li><li class="navelem"><a href="namespacecom_1_1example.html">example</a></li><li class="navelem"><a href="namespacecom_1_1example_1_1garden__tracker__backend.html">garden_tracker_backend</a></li><li class="navelem"><a href="namespacecom_1_1example_1_1garden__tracker__backend_1_1service.html">service</a></li><li class="navelem"><a href="classcom_1_1example_1_1garden__tracker__backend_1_1service_1_1_garden_service_impl.html">GardenServiceImpl</a></li>
+    <li class="footer">Wygenerowano za pomocą <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0 </li>
+  </ul>
+</div>
+</body>
+</html>

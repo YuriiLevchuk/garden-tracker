@@ -1,0 +1,4 @@
+var _garden_tracker_backend_application_8java =
+[
+    [ "com.example.garden_tracker_backend.GardenTrackerBackendApplication", "classcom_1_1example_1_1garden__tracker__backend_1_1_garden_tracker_backend_application.html", "classcom_1_1example_1_1garden__tracker__backend_1_1_garden_tracker_backend_application" ]
+];

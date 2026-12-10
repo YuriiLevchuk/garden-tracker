@@ -1,0 +1,4 @@
+var classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_gardening_task_type_does_not_accept_plants_exception =
+[
+    [ "GardeningTaskTypeDoesNotAcceptPlantsException", "classcom_1_1example_1_1garden__tracker__backend_1_1exception_1_1_gardening_task_type_does_not_accept_plants_exception.html#ab8cdd9c9d3e17d90ed9b12cf5a550908", null ]
+];

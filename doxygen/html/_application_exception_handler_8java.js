@@ -1,0 +1,4 @@
+var _application_exception_handler_8java =
+[
+    [ "com.example.garden_tracker_backend.controller.ApplicationExceptionHandler", "classcom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler.html", "classcom_1_1example_1_1garden__tracker__backend_1_1controller_1_1_application_exception_handler" ]
+];
