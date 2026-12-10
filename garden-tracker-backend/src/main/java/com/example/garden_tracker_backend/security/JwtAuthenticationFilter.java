@@ -15,6 +15,14 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+/**
+ * Filtr uwierzytelniania tokenem JWT.
+ *
+ * Dla każdego żądania z nagłówkiem Authorization: Bearer &lt;token&gt; sprawdza podpis i ważność tokenu,
+ * wczytuje użytkownika i ustawia go w kontekście Spring Security.
+ * Nieprawidłowy lub wygasły token kończy żądanie kodem 401.
+ * Żądania bez nagłówka przechodzą dalej (dostęp rozstrzyga {@link SecurityConfig}).
+ */
 @Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {

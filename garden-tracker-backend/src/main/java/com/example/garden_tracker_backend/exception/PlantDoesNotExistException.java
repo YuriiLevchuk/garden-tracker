@@ -1,5 +1,6 @@
 package com.example.garden_tracker_backend.exception;
 
+/** Roślina o podanym id nie istnieje. */
 public class PlantDoesNotExistException extends ApplicationException {
 
     public PlantDoesNotExistException(Long id) {

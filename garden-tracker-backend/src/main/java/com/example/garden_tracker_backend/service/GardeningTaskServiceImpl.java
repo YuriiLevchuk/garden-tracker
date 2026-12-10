@@ -15,6 +15,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
+/** Implementacja {@link GardeningTaskService}. */
 @Service
 @RequiredArgsConstructor
 public class GardeningTaskServiceImpl implements GardeningTaskService {

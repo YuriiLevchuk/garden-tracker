@@ -14,3 +14,11 @@ Garden Tracker is a web application for managing plants, garden beds, and everyd
 ## UI
 
 The interface is designed using the **shadcn/ui** component library and its corresponding Figma UI kit.
+
+## Documentation
+
+Project documentation (in Polish) is in the [`docs`](docs) folder:
+
+- [Dokumentacja techniczna](docs/technical-documentation.md) - architecture, data model, REST API, security; full HTML version generated with Doxygen: `doxygen Doxyfile` -> `doxygen/html/index.html`
+- [Dokumentacja użytkowa](docs/user-guide.md) - user guide with screenshots
+- [Dokumentacja wdrożeniowa](docs/deployment-guide.md) - installation and running

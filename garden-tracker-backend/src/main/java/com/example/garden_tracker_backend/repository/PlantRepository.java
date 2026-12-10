@@ -6,8 +6,18 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
 
+/** Dostęp do tabeli plants. */
 public interface PlantRepository extends JpaRepository<Plant, Long> {
 
+    /**
+     * @param gardenId id ogrodu
+     * @return rośliny w ogrodzie
+     */
     List<Plant> findAllByGardenId(Long gardenId);
+    /**
+     * @param id   id rośliny
+     * @param user użytkownik
+     * @return true, gdy roślina istnieje i rośnie w ogrodzie użytkownika
+     */
     boolean existsByIdAndGardenUser(Long id, User user);
 }

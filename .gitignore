@@ -1,1 +1,4 @@
 /.idea/
+
+# Wygenerowana dokumentacja Doxygen (doxygen Doxyfile)
+/doxygen/

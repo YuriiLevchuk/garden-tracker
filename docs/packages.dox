@@ -1,0 +1,17 @@
+/**
+ * @package com
+ * Przestrzeń nazw projektu.
+ */
+
+/**
+ * @package com.example
+ * Przestrzeń nazw projektu.
+ */
+
+/**
+ * @package com.example.garden_tracker_backend
+ * Backend aplikacji Garden Tracker (Dziennik ogrodu) - REST API w Spring Boot.
+ *
+ * Pakiety podrzędne odpowiadają warstwom aplikacji: controller, service, repository,
+ * model, dto, exception oraz security.
+ */

@@ -5,6 +5,11 @@ import lombok.*;
 
 import java.util.List;
 
+/**
+ * Gatunek rośliny, np. "Lavender" (tabela plant_types).
+ *
+ * Słownik wypełniany migracją V4.
+ */
 @Entity
 @Table(name = "plant_types")
 @Getter
@@ -18,6 +23,7 @@ public class PlantType {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
+    /** Rośliny tego gatunku. */
     @OneToMany(mappedBy = "plantType")
     private List<Plant> plants;
 }

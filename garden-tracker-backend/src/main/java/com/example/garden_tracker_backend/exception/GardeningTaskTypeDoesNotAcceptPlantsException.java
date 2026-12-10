@@ -1,5 +1,6 @@
 package com.example.garden_tracker_backend.exception;
 
+/** Podano rośliny dla typu pracy, który dotyczy całego ogrodu, a nie konkretnych roślin. */
 public class GardeningTaskTypeDoesNotAcceptPlantsException extends ApplicationException {
 
     public GardeningTaskTypeDoesNotAcceptPlantsException(Long id) {

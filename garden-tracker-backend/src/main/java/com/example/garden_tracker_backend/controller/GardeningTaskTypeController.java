@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/** REST API słownika typów prac: /api/gardening-task-types. */
 @RestController
 @RequestMapping("/api/gardening-task-types")
 @RequiredArgsConstructor
@@ -16,6 +17,11 @@ public class GardeningTaskTypeController {
 
     private final GardeningTaskTypeService gardeningTaskTypeService;
 
+    /**
+     * Zwraca wszystkie typy prac ogrodowych. GET /api/gardening-task-types
+     *
+     * @return lista typów z kategorią i informacją, czy praca dotyczy konkretnych roślin
+     */
     @GetMapping
     public List<GardeningTaskTypeResponse> getAllGardeningTaskTypes() {
         return gardeningTaskTypeService.getAllGardeningTaskTypes();

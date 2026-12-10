@@ -7,6 +7,15 @@ import jakarta.validation.constraints.PositiveOrZero;
 
 import java.util.Set;
 
+/**
+ * Dane do zapisania wykonanej pracy ogrodowej.
+ *
+ * @param realizationTime     czas wykonania w formacie ISO-8601 UTC, np. 2026-12-10T09:00:00Z
+ * @param gardenId            id ogrodu
+ * @param gardeningTaskTypeId id typu pracy
+ * @param plantIds            id roślin, których dotyczy praca; puste dla typów, które nie dotyczą roślin,
+ *                            niepuste dla typów, które ich dotyczą
+ */
 public record GardeningTaskRequest(
         @NotNull
         @NotBlank

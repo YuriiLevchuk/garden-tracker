@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Set;
 
+/** Implementacja {@link PlantService}. */
 @Service
 @RequiredArgsConstructor
 public class PlantServiceImpl implements PlantService {

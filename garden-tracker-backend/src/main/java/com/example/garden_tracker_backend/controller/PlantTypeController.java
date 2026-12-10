@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/** REST API słownika gatunków roślin: /api/plant-types. */
 @RestController
 @RequestMapping("/api/plant-types")
 @RequiredArgsConstructor
@@ -16,6 +17,11 @@ public class PlantTypeController {
 
     private final PlantTypeService plantTypeService;
 
+    /**
+     * Zwraca wszystkie gatunki roślin. GET /api/plant-types
+     *
+     * @return lista gatunków (id, nazwa)
+     */
     @GetMapping
     public List<PlantTypeResponse> getAllPlantTypes() {
         return plantTypeService.getAllPlantTypes();

@@ -1,0 +1,35 @@
+# Konfiguracja Doxygen - dokumentacja techniczna Garden Tracker.
+# Generowanie (w katalogu glownym repozytorium):  doxygen Doxyfile
+# Wynik: doxygen/html/index.html
+# Ustawienia, ktorych tu nie ma, maja wartosci domyslne Doxygena.
+
+PROJECT_NAME           = "Garden Tracker"
+PROJECT_BRIEF          = "Dziennik ogrodu - dokumentacja techniczna"
+OUTPUT_DIRECTORY       = doxygen
+OUTPUT_LANGUAGE        = Polish
+
+INPUT                  = docs/technical-documentation.md \
+                         docs/packages.dox \
+                         garden-tracker-backend/src/main/java
+FILE_PATTERNS          = *.java *.md *.dox
+RECURSIVE              = YES
+USE_MDFILE_AS_MAINPAGE = docs/technical-documentation.md
+STRIP_FROM_PATH        = garden-tracker-backend/src/main/java \
+                         docs
+
+OPTIMIZE_OUTPUT_JAVA   = YES
+JAVADOC_AUTOBRIEF      = YES
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = YES
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+GENERATE_TREEVIEW      = YES
+HAVE_DOT               = NO
+CLASS_GRAPH            = YES
+
+QUIET                  = YES
+WARN_IF_UNDOCUMENTED   = NO

@@ -10,6 +10,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 import java.util.List;
 
+/** Użytkownik aplikacji w postaci wymaganej przez Spring Security (login = e-mail). */
 @RequiredArgsConstructor
 @Getter
 public class UserDetailsImpl implements UserDetails {

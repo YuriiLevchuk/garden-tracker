@@ -6,6 +6,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+/** Wczytuje użytkowników z bazy dla Spring Security. */
 @Service
 @RequiredArgsConstructor
 public class UserDetailsServiceImpl implements AppUserDetailsService {

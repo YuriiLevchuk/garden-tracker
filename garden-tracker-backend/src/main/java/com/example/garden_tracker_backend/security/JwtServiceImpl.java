@@ -13,6 +13,12 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Date;
 
+/**
+ * Implementacja tokenów JWT z biblioteką JJWT.
+ *
+ * Tokeny są podpisywane algorytmem HMAC kluczem z app.jwt.secret (zmienna JWT_SECRET, min. 32 znaki),
+ * zawierają id użytkownika w polu sub i są ważne przez app.jwt.expiration (zmienna JWT_EXPIRATION).
+ */
 @Service
 public class JwtServiceImpl implements JwtService {
 
@@ -20,6 +26,11 @@ public class JwtServiceImpl implements JwtService {
     private final SecretKey key;
     private final Duration expiration;
 
+    /**
+     * @param userProvider dostawca zalogowanego użytkownika
+     * @param secret       klucz podpisu (app.jwt.secret)
+     * @param expiration   czas ważności tokenu (app.jwt.expiration)
+     */
     public JwtServiceImpl(UserProvider userProvider,
                           @Value("${app.jwt.secret}") String secret,
                           @Value("${app.jwt.expiration}") Duration expiration) {

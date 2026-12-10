@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+/** Implementacja {@link GardenService}. */
 @Service
 @RequiredArgsConstructor
 public class GardenServiceImpl implements GardenService {

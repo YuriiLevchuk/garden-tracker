@@ -23,6 +23,15 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.List;
 
+/**
+ * Konfiguracja Spring Security.
+ *
+ * - /api/auth/login: logowanie przez HTTP Basic,
+ * - pozostałe ścieżki: uwierzytelnianie tokenem JWT ({@link JwtAuthenticationFilter}),
+ * - bez logowania: rejestracja (POST /api/users) i Swagger,
+ * - bez sesji (STATELESS), CSRF wyłączony,
+ * - dostęp do konkretnych ogrodów, roślin i prac sprawdzany adnotacjami PreAuthorize w kontrolerach.
+ */
 @Configuration
 @EnableMethodSecurity
 @RequiredArgsConstructor
@@ -30,6 +39,13 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
+    /**
+     * Łańcuch filtrów dla logowania: wymaga poprawnych danych w nagłówku Basic, w przeciwnym razie 401.
+     *
+     * @param http konfiguracja HTTP
+     * @return łańcuch filtrów
+     * @throws Exception błąd konfiguracji
+     */
     @Bean
     @Order(1)
     public SecurityFilterChain loginSecurityFilterChain(HttpSecurity http) throws Exception {
@@ -43,6 +59,13 @@ public class SecurityConfig {
         return http.build();
     }
 
+    /**
+     * Łańcuch filtrów dla pozostałych ścieżek: uwierzytelnianie tokenem JWT.
+     *
+     * @param http konfiguracja HTTP
+     * @return łańcuch filtrów
+     * @throws Exception błąd konfiguracji
+     */
     @Bean
     @Order(2)
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -60,11 +83,17 @@ public class SecurityConfig {
                 .build();
     }
 
+    /** @return koder haseł BCrypt */
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
+    /**
+     * Zasady CORS: dozwolone adresy frontendu http://localhost:3000 i http://localhost:5173.
+     *
+     * @return konfiguracja CORS dla wszystkich ścieżek
+     */
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
@@ -78,6 +107,12 @@ public class SecurityConfig {
         return source;
     }
 
+    /**
+     * Wyłącza automatyczną rejestrację filtra JWT jako filtra serwletu,
+     * żeby działał tylko w łańcuchu Spring Security.
+     *
+     * @return wyłączona rejestracja filtra
+     */
     @Bean
     public FilterRegistrationBean<JwtAuthenticationFilter> jwtFilterRegistration() {
         FilterRegistrationBean<JwtAuthenticationFilter> registration = new FilterRegistrationBean<>(jwtAuthenticationFilter);

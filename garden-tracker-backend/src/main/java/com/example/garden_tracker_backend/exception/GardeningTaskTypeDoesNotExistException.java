@@ -1,5 +1,6 @@
 package com.example.garden_tracker_backend.exception;
 
+/** Typ pracy o podanym id nie istnieje. */
 public class GardeningTaskTypeDoesNotExistException extends ApplicationException {
 
     public GardeningTaskTypeDoesNotExistException(Long id) {

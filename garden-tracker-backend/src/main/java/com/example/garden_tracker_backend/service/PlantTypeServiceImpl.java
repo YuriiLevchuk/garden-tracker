@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+/** Implementacja {@link PlantTypeService}. */
 @Service
 @RequiredArgsConstructor
 public class PlantTypeServiceImpl implements PlantTypeService {
